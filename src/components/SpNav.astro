@@ -21,6 +21,7 @@ const {
   align,
   accent,
   accentColor,
+  linkTone,
   as: Tag = "nav",
   class: className,
   id,
@@ -28,7 +29,7 @@ const {
   ...rest
 } = Astro.props as SpNavProps;
 
-const classes = getNavClasses(omitUndefined({ bordered, sticky, fullWidth, align, accent, accentColor }));
+const classes = getNavClasses(omitUndefined({ bordered, sticky, fullWidth, align, accent, accentColor, linkTone }));
 const finalClass = [classes, className].filter(Boolean).join(" ");
 ---
 

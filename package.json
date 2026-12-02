@@ -1,6 +1,6 @@
 {
   "name": "@phcdevworks/spectre-ui-astro",
-  "version": "4.14.0",
+  "version": "4.15.0",
   "description": "@phcdevworks/spectre-ui-astro is the Astro integration for the Spectre system. It brings Spectre's design contracts and interface components into Astro applications through a native, server-rendering-friendly API.",
   "keywords": [
     "phcdevworks",
@@ -164,8 +164,8 @@
     "tag": "latest"
   },
   "peerDependencies": {
-    "@phcdevworks/spectre-tokens": "^4.15.0",
-    "@phcdevworks/spectre-ui": "^5.8.0",
+    "@phcdevworks/spectre-tokens": "^4.16.0",
+    "@phcdevworks/spectre-ui": "^5.10.0",
     "astro": "^7.0.0",
     "typescript": "^5.0 || ^6.0 || ^7.0"
   },
@@ -178,21 +178,21 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@phcdevworks/spectre-manifest": "^2.0.0",
-    "@phcdevworks/spectre-tokens": "^4.15.0",
-    "@phcdevworks/spectre-ui": "^5.9.0",
-    "@types/node": "^26.6.6",
-    "@typescript-eslint/eslint-plugin": "^8.73.0",
-    "@typescript-eslint/parser": "^8.73.0",
+    "@phcdevworks/spectre-tokens": "^4.16.0",
+    "@phcdevworks/spectre-ui": "^5.10.0",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "astro": "^7.4.13",
-    "eslint": "^10.15.0",
+    "astro": "^7.4.14",
+    "eslint": "^10.16.0",
     "jiti": "^2.7.0",
     "prettier": "^3.10.1",
     "tsup": "^9.0.0",
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.73.0",
-    "vitest": "^5.1.1"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,

@@ -6,6 +6,40 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [4.15.0] - 2026-12-02
+
+**Release Title:** Action Theme and Slot Parity
+
+Contract change type: semantic change
+
+### Added
+
+- Full `@phcdevworks/spectre-ui` 5.10.0 parity, matching spectre-components
+  1.26.0:
+  - `SpSwitch` `tone` (`default` | `action`) through `getSwitchClasses`;
+    `action` paints the checked track in the theme action colour.
+  - `SpNav` `linkTone` (`action`) through `getNavClasses`: link hover and the
+    active link in the theme action colour.
+  - `SpFooter` `linkTone` (`action`) through `getFooterClasses`: link and chip
+    hovers in the theme action colour.
+  - The other 5.10.0 action values pass through the upstream option types with
+    no adapter change: `SpButton` `variant="actionOutline"` and
+    `variant="actionGhost"`, `SpCard` and `SpFooter` `accentColor="action"`,
+    `SpText` `variant="action"`, and `SpLink` `tone="action"`.
+  - Re-exported the `SwitchTone`, `NavLinkTone`, and `FooterLinkTone` types.
+- `SpSectionHead` accepts a `description` slot as an alias for intro text. It
+  renders in the lead part before the default slot and `actions`, so content
+  placed there no longer drops silently. Requested by a downstream integration.
+
+### Changed
+
+- Peer ranges raised to `@phcdevworks/spectre-ui@^5.10.0` and
+  `@phcdevworks/spectre-tokens@^4.16.0`. Consumers pick up the upstream dark
+  mode fixes (outlined secondary buttons, ghost and link buttons, neutral icon
+  box and card rail), rendered footer and nav accent rails, and
+  `appearance="system"` footers that follow the nearest `data-spectre-theme`
+  with no adapter change.
+
 ## [4.14.0] - 2026-10-23
 
 **Release Title:** Action Color and Icon Parity

@@ -18,6 +18,7 @@ interface SpSwitchProps extends SwitchRecipeOptions {
 
 const {
   size,
+  tone,
   checked,
   disabled,
   focused,
@@ -32,7 +33,7 @@ const {
   ...rest
 } = Astro.props as SpSwitchProps;
 
-const classes = getSwitchClasses(omitUndefined({ size, checked, disabled, focused }));
+const classes = getSwitchClasses(omitUndefined({ size, tone, checked, disabled, focused }));
 const finalClass = [classes, className].filter(Boolean).join(" ");
 ---
 

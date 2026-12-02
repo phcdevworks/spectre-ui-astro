@@ -21,6 +21,7 @@ const {
   accentColor,
   appearance,
   surface,
+  linkTone,
   as: Tag = "footer",
   class: className,
   id,
@@ -35,6 +36,7 @@ const classes = getFooterClasses(omitUndefined({
   accentColor,
   appearance,
   surface,
+  linkTone,
 }));
 const finalClass = [classes, className].filter(Boolean).join(" ");
 ---

@@ -1,5 +1,5 @@
 {
-  "version": "4.14.0",
+  "version": "4.15.0",
   "rootExports": {
     "components": [
       "SpAccordion",
@@ -336,6 +336,7 @@
       "FooterAppearance",
       "FooterChipRecipeOptions",
       "FooterLinkRecipeOptions",
+      "FooterLinkTone",
       "FooterRecipeOptions",
       "FooterSurface",
       "GridAlign",
@@ -404,6 +405,7 @@
       "NavAccentEdge",
       "NavAlign",
       "NavLinkRecipeOptions",
+      "NavLinkTone",
       "NavRecipeOptions",
       "OffcanvasBackdropRecipeOptions",
       "OffcanvasPlacement",
@@ -483,6 +485,7 @@
       "SurfaceRecipeOptions",
       "SwitchRecipeOptions",
       "SwitchSize",
+      "SwitchTone",
       "TableRecipeOptions",
       "TableRowRecipeOptions",
       "TableRowVariant",
@@ -611,14 +614,14 @@
     "./components/SpTooltip.astro"
   ],
   "peerDependencies": {
-    "@phcdevworks/spectre-tokens": "^4.15.0",
-    "@phcdevworks/spectre-ui": "^5.8.0",
+    "@phcdevworks/spectre-tokens": "^4.16.0",
+    "@phcdevworks/spectre-ui": "^5.10.0",
     "astro": "^7.0.0",
     "typescript": "^5.0 || ^6.0 || ^7.0"
   },
   "upstreamBinding": {
     "package": "@phcdevworks/spectre-ui",
-    "peerRange": "^5.8.0"
+    "peerRange": "^5.10.0"
   },
   "thinAdapterInvariants": {
     "noLocalCssOwnership": true,

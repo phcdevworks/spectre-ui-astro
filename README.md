@@ -16,7 +16,7 @@ hand-rolling markup or styling against the recipes directly.
 | Project team           | `project-design`                |
 | Repository role        | Spectre L3b Astro adapter       |
 | Package/artifact       | `@phcdevworks/spectre-ui-astro` |
-| Current version/status | 4.14.0                          |
+| Current version/status | 4.15.0                          |
 
 ## Standard Workflow
 
@@ -303,25 +303,25 @@ closed by default with no layout shift on hydration.
 
 ### SpButton
 
-| Prop         | Type                                         | Default    | Description                                                                                                                |
-| ------------ | -------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `variant`    | `ButtonVariant`                              | —          | Visual style: `"primary"` `"secondary"` `"ghost"` `"inverse"` `"accentOutline"` `"action"` and the other upstream variants |
-| `size`       | `ButtonSize`                                 | —          | Size: `"sm"` `"md"` `"lg"`                                                                                                 |
-| `as`         | `"button" \| "a" \| "span" \| "div" \| "li"` | `"button"` | Rendered element                                                                                                           |
-| `href`       | `string`                                     | —          | URL when `as="a"`                                                                                                          |
-| `type`       | `"button" \| "submit" \| "reset"`            | `"button"` | Button type (button elements only)                                                                                         |
-| `disabled`   | `boolean`                                    | —          | Disables the element; suppresses navigation on anchors                                                                     |
-| `loading`    | `boolean`                                    | —          | Loading state; implies `disabled`                                                                                          |
-| `fullWidth`  | `boolean`                                    | —          | Stretches to fill its container                                                                                            |
-| `iconOnly`   | `boolean`                                    | —          | Removes text padding for icon-only buttons                                                                                 |
-| `pill`       | `boolean`                                    | —          | Fully rounded corners                                                                                                      |
-| `compact`    | `boolean`                                    | —          | Shrinks the visible box below the min touch target; an invisible `::after` preserves the accessible hit area               |
-| `hovered`    | `boolean`                                    | —          | Force-applies hover styling                                                                                                |
-| `focused`    | `boolean`                                    | —          | Force-applies focus styling                                                                                                |
-| `active`     | `boolean`                                    | —          | Force-applies active styling                                                                                               |
-| `aria-label` | `string`                                     | —          | Accessible label                                                                                                           |
-| `tabindex`   | `number`                                     | —          | Tab index override                                                                                                         |
-| `class`      | `string`                                     | —          | Additional CSS classes                                                                                                     |
+| Prop         | Type                                         | Default    | Description                                                                                                                                                  |
+| ------------ | -------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `variant`    | `ButtonVariant`                              | —          | Visual style: `"primary"` `"secondary"` `"ghost"` `"inverse"` `"accentOutline"` `"action"` `"actionOutline"` `"actionGhost"` and the other upstream variants |
+| `size`       | `ButtonSize`                                 | —          | Size: `"sm"` `"md"` `"lg"`                                                                                                                                   |
+| `as`         | `"button" \| "a" \| "span" \| "div" \| "li"` | `"button"` | Rendered element                                                                                                                                             |
+| `href`       | `string`                                     | —          | URL when `as="a"`                                                                                                                                            |
+| `type`       | `"button" \| "submit" \| "reset"`            | `"button"` | Button type (button elements only)                                                                                                                           |
+| `disabled`   | `boolean`                                    | —          | Disables the element; suppresses navigation on anchors                                                                                                       |
+| `loading`    | `boolean`                                    | —          | Loading state; implies `disabled`                                                                                                                            |
+| `fullWidth`  | `boolean`                                    | —          | Stretches to fill its container                                                                                                                              |
+| `iconOnly`   | `boolean`                                    | —          | Removes text padding for icon-only buttons                                                                                                                   |
+| `pill`       | `boolean`                                    | —          | Fully rounded corners                                                                                                                                        |
+| `compact`    | `boolean`                                    | —          | Shrinks the visible box below the min touch target; an invisible `::after` preserves the accessible hit area                                                 |
+| `hovered`    | `boolean`                                    | —          | Force-applies hover styling                                                                                                                                  |
+| `focused`    | `boolean`                                    | —          | Force-applies focus styling                                                                                                                                  |
+| `active`     | `boolean`                                    | —          | Force-applies active styling                                                                                                                                 |
+| `aria-label` | `string`                                     | —          | Accessible label                                                                                                                                             |
+| `tabindex`   | `number`                                     | —          | Tab index override                                                                                                                                           |
+| `class`      | `string`                                     | —          | Additional CSS classes                                                                                                                                       |
 
 ```astro
 <SpButton variant="primary" size="lg">Get started</SpButton>
@@ -335,20 +335,20 @@ closed by default with no layout shift on hydration.
 
 ### SpCard
 
-| Prop          | Type                                                                         | Default   | Description                                                           |
-| ------------- | ---------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
-| `variant`     | `CardVariant`                                                                | —         | Visual style: `"elevated"` `"outline"` `"flat"` `"ghost"`             |
-| `as`          | `"div" \| "section" \| "article" \| "aside" \| "a" \| "button" \| "li" \| …` | `"div"`   | Rendered element                                                      |
-| `interactive` | `boolean`                                                                    | —         | Adds hover/focus styles; adds `role="button"` for non-native elements |
-| `padded`      | `boolean \| "sm" \| "md" \| "lg"`                                            | —         | Applies inner padding                                                 |
-| `accent`      | `CardAccentEdge`                                                             | —         | Decorative rail edge: `"top"` `"right"` `"bottom"` `"left"`           |
-| `accentColor` | `CardAccentColor`                                                            | `"brand"` | Rail color, used when `accent` is set                                 |
-| `fullHeight`  | `boolean`                                                                    | —         | Stretches to full container height                                    |
-| `disabled`    | `boolean`                                                                    | —         | Disables the card; suppresses navigation on anchors                   |
-| `loading`     | `boolean`                                                                    | —         | Loading state                                                         |
-| `href`        | `string`                                                                     | —         | URL when `as="a"`                                                     |
-| `aria-label`  | `string`                                                                     | —         | Accessible label                                                      |
-| `class`       | `string`                                                                     | —         | Additional CSS classes                                                |
+| Prop          | Type                                                                         | Default   | Description                                                                       |
+| ------------- | ---------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------- |
+| `variant`     | `CardVariant`                                                                | —         | Visual style: `"elevated"` `"outline"` `"flat"` `"ghost"`                         |
+| `as`          | `"div" \| "section" \| "article" \| "aside" \| "a" \| "button" \| "li" \| …` | `"div"`   | Rendered element                                                                  |
+| `interactive` | `boolean`                                                                    | —         | Adds hover/focus styles; adds `role="button"` for non-native elements             |
+| `padded`      | `boolean \| "sm" \| "md" \| "lg"`                                            | —         | Applies inner padding                                                             |
+| `accent`      | `CardAccentEdge`                                                             | —         | Decorative rail edge: `"top"` `"right"` `"bottom"` `"left"`                       |
+| `accentColor` | `CardAccentColor`                                                            | `"brand"` | Rail color, used when `accent` is set; `"action"` follows the theme action colour |
+| `fullHeight`  | `boolean`                                                                    | —         | Stretches to full container height                                                |
+| `disabled`    | `boolean`                                                                    | —         | Disables the card; suppresses navigation on anchors                               |
+| `loading`     | `boolean`                                                                    | —         | Loading state                                                                     |
+| `href`        | `string`                                                                     | —         | URL when `as="a"`                                                                 |
+| `aria-label`  | `string`                                                                     | —         | Accessible label                                                                  |
+| `class`       | `string`                                                                     | —         | Additional CSS classes                                                            |
 
 ```astro
 <SpCard variant="elevated">
@@ -497,9 +497,11 @@ the `SpStack` and `SpGrid` gaps and the `SpContainer` padding.
 ### SpSectionHead
 
 The heading block at the top of a section. The `eyebrow` and `title` slots fill
-the title part; the default slot (the lead) and the `actions` slot fill the lead
-part. Each part renders only when one of its slots is populated. Typography
-comes from `SpText`, `SpHeading`, and `SpLead`.
+the title part; the `description` slot, the default slot (the lead), and the
+`actions` slot fill the lead part, in that order. `description` is an alias for
+intro text, so content placed there renders instead of being dropped. Each part
+renders only when one of its slots is populated. Typography comes from `SpText`,
+`SpHeading`, and `SpLead`.
 
 | Prop         | Type                            | Default     | Description                                                             |
 | ------------ | ------------------------------- | ----------- | ----------------------------------------------------------------------- |
@@ -522,23 +524,23 @@ comes from `SpText`, `SpHeading`, and `SpLead`.
 
 ### SpText
 
-| Prop              | Type                                                            | Default | Description                                                                          |
-| ----------------- | --------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------ |
-| `as`              | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p" \| "span"` | `"p"`   | Rendered element                                                                     |
-| `size`            | `TextSize`                                                      | —       | Upstream type scale                                                                  |
-| `variant`         | `TextVariant`                                                   | —       | Upstream color role, including `"onInverse"`/`"onInverseMuted"` for on-dark surfaces |
-| `family`          | `TextFamily`                                                    | —       | Upstream font family                                                                 |
-| `transform`       | `TextTransform`                                                 | —       | `"none"` \| `"uppercase"` \| `"lowercase"` \| `"capitalize"`                         |
-| `weight`          | `TextWeight`                                                    | —       | `400`–`900`; overrides the weight the `size` preset carries                          |
-| `leading`         | `TextLeading`                                                   | —       | `"none"` `"tight"` `"snug"` `"normal"` `"relaxed"` `"loose"`; overrides line height  |
-| `fontSize`        | `TextFontSize`                                                  | —       | Numeric scale (`12`–`128`); sets only the font size, keeping the preset's leading    |
-| `tracking`        | `TextTracking`                                                  | —       | `"tightest"`–`"widest"` letter spacing                                               |
-| `decoration`      | `TextDecoration`                                                | —       | `"thin"` \| `"base"` \| `"thick"` underline thickness                                |
-| `underlineOffset` | `TextUnderlineOffset`                                           | —       | `"sm"` \| `"md"` \| `"lg"` underline offset                                          |
-| `tabularNums`     | `boolean`                                                       | —       | Tabular (fixed-width) numerals                                                       |
-| `balance`         | `boolean`                                                       | —       | Balanced line wrapping                                                               |
-| `id`              | `string`                                                        | —       | Element id                                                                           |
-| `class`           | `string`                                                        | —       | Additional CSS classes                                                               |
+| Prop              | Type                                                            | Default | Description                                                                                                                    |
+| ----------------- | --------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `as`              | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p" \| "span"` | `"p"`   | Rendered element                                                                                                               |
+| `size`            | `TextSize`                                                      | —       | Upstream type scale                                                                                                            |
+| `variant`         | `TextVariant`                                                   | —       | Upstream color role, including `"onInverse"`/`"onInverseMuted"` for on-dark surfaces and `"action"` for icons and inline marks |
+| `family`          | `TextFamily`                                                    | —       | Upstream font family                                                                                                           |
+| `transform`       | `TextTransform`                                                 | —       | `"none"` \| `"uppercase"` \| `"lowercase"` \| `"capitalize"`                                                                   |
+| `weight`          | `TextWeight`                                                    | —       | `400`–`900`; overrides the weight the `size` preset carries                                                                    |
+| `leading`         | `TextLeading`                                                   | —       | `"none"` `"tight"` `"snug"` `"normal"` `"relaxed"` `"loose"`; overrides line height                                            |
+| `fontSize`        | `TextFontSize`                                                  | —       | Numeric scale (`12`–`128`); sets only the font size, keeping the preset's leading                                              |
+| `tracking`        | `TextTracking`                                                  | —       | `"tightest"`–`"widest"` letter spacing                                                                                         |
+| `decoration`      | `TextDecoration`                                                | —       | `"thin"` \| `"base"` \| `"thick"` underline thickness                                                                          |
+| `underlineOffset` | `TextUnderlineOffset`                                           | —       | `"sm"` \| `"md"` \| `"lg"` underline offset                                                                                    |
+| `tabularNums`     | `boolean`                                                       | —       | Tabular (fixed-width) numerals                                                                                                 |
+| `balance`         | `boolean`                                                       | —       | Balanced line wrapping                                                                                                         |
+| `id`              | `string`                                                        | —       | Element id                                                                                                                     |
+| `class`           | `string`                                                        | —       | Additional CSS classes                                                                                                         |
 
 ```astro
 <SpText as="h2" size="2xl" variant="brand">Section heading</SpText>
@@ -1424,18 +1426,19 @@ const activeItemClass = getDropdownItemClasses({ active: true })
 
 ### SpFooter
 
-| Prop          | Type                             | Default    | Description                                                                   |
-| ------------- | -------------------------------- | ---------- | ----------------------------------------------------------------------------- |
-| `bordered`    | `boolean`                        | —          | Applies a top border                                                          |
-| `fullWidth`   | `boolean`                        | —          | Stretches to full width                                                       |
-| `accent`      | `FooterAccentEdge`               | —          | Decorative rail edge: `"top"` `"right"` `"bottom"` `"left"`                   |
-| `accentColor` | `FooterAccentColor`              | `"brand"`  | Rail color, used when `accent` is set                                         |
-| `appearance`  | `FooterAppearance`               | `"dark"`   | Palette: `"dark"` `"light"` `"system"`                                        |
-| `surface`     | `FooterSurface`                  | —          | Background role: `"page"` `"card"` `"subtle"` `"inverse"` `"hero"` `"action"` |
-| `as`          | `"footer" \| "div" \| "section"` | `"footer"` | Rendered element                                                              |
-| `id`          | `string`                         | —          | Element ID                                                                    |
-| `aria-label`  | `string`                         | —          | Accessible label                                                              |
-| `class`       | `string`                         | —          | Additional CSS classes                                                        |
+| Prop          | Type                             | Default    | Description                                                                                 |
+| ------------- | -------------------------------- | ---------- | ------------------------------------------------------------------------------------------- |
+| `bordered`    | `boolean`                        | —          | Applies a top border                                                                        |
+| `fullWidth`   | `boolean`                        | —          | Stretches to full width                                                                     |
+| `accent`      | `FooterAccentEdge`               | —          | Decorative rail edge: `"top"` `"right"` `"bottom"` `"left"`                                 |
+| `accentColor` | `FooterAccentColor`              | `"brand"`  | Rail color, used when `accent` is set                                                       |
+| `appearance`  | `FooterAppearance`               | `"dark"`   | Palette: `"dark"` `"light"` `"system"`; `"system"` follows the nearest `data-spectre-theme` |
+| `surface`     | `FooterSurface`                  | —          | Background role: `"page"` `"card"` `"subtle"` `"inverse"` `"hero"` `"action"`               |
+| `linkTone`    | `FooterLinkTone`                 | —          | `"action"` paints link and chip hovers in the theme action colour                           |
+| `as`          | `"footer" \| "div" \| "section"` | `"footer"` | Rendered element                                                                            |
+| `id`          | `string`                         | —          | Element ID                                                                                  |
+| `aria-label`  | `string`                         | —          | Accessible label                                                                            |
+| `class`       | `string`                         | —          | Additional CSS classes                                                                      |
 
 ```astro
 <SpFooter bordered>
@@ -1550,18 +1553,19 @@ Toggling `open` is consumer-driven (no client-side JS is included).
 
 ### SpNav
 
-| Prop          | Type                                      | Default   | Description                                                 |
-| ------------- | ----------------------------------------- | --------- | ----------------------------------------------------------- |
-| `bordered`    | `boolean`                                 | —         | Applies a border                                            |
-| `sticky`      | `boolean`                                 | —         | Applies sticky positioning                                  |
-| `fullWidth`   | `boolean`                                 | —         | Stretches to full width                                     |
-| `align`       | `NavAlign`                                | —         | Aligns content: `"start"`, `"center"`, or `"end"`           |
-| `accent`      | `NavAccentEdge`                           | —         | Decorative rail edge: `"top"` `"right"` `"bottom"` `"left"` |
-| `accentColor` | `NavAccentColor`                          | `"brand"` | Rail color, used when `accent` is set                       |
-| `as`          | `"nav" \| "div" \| "header" \| "section"` | `"nav"`   | Rendered element                                            |
-| `id`          | `string`                                  | —         | Element ID                                                  |
-| `aria-label`  | `string`                                  | —         | Accessible label for the nav landmark                       |
-| `class`       | `string`                                  | —         | Additional CSS classes                                      |
+| Prop          | Type                                      | Default   | Description                                                                 |
+| ------------- | ----------------------------------------- | --------- | --------------------------------------------------------------------------- |
+| `bordered`    | `boolean`                                 | —         | Applies a border                                                            |
+| `sticky`      | `boolean`                                 | —         | Applies sticky positioning                                                  |
+| `fullWidth`   | `boolean`                                 | —         | Stretches to full width                                                     |
+| `align`       | `NavAlign`                                | —         | Aligns content: `"start"`, `"center"`, or `"end"`                           |
+| `accent`      | `NavAccentEdge`                           | —         | Decorative rail edge: `"top"` `"right"` `"bottom"` `"left"`                 |
+| `accentColor` | `NavAccentColor`                          | `"brand"` | Rail color, used when `accent` is set                                       |
+| `linkTone`    | `NavLinkTone`                             | —         | `"action"` paints link hover and the active link in the theme action colour |
+| `as`          | `"nav" \| "div" \| "header" \| "section"` | `"nav"`   | Rendered element                                                            |
+| `id`          | `string`                                  | —         | Element ID                                                                  |
+| `aria-label`  | `string`                                  | —         | Accessible label for the nav landmark                                       |
+| `class`       | `string`                                  | —         | Additional CSS classes                                                      |
 
 `SpNav` renders the nav container only. Build links in the default slot using
 the re-exported `getNavLinksClasses` and `getNavLinkClasses` helpers, since
@@ -1816,7 +1820,8 @@ from the upstream base and prose styles with no extra props.
 ### SpLink
 
 `SpLink` renders an `<a>` on `getLinkClasses`. `tone="onInverse"` switches to
-the on-inverse link role for dark surfaces; `decoration` (`thin` | `base` |
+the on-inverse link role for dark surfaces, and `tone="action"` keeps one theme
+action colour in every state, including visited; `decoration` (`thin` | `base` |
 `thick`) and `underlineOffset` (`sm` | `md` | `lg`) override the default
 underline. `current` sets `aria-current="page"`.
 
@@ -1857,8 +1862,9 @@ import { SpSurface, getSpacingClasses } from '@phcdevworks/spectre-ui-astro'
 ### SpSwitch
 
 `SpSwitch` renders `<input type="checkbox" role="switch">` and forwards `size`,
-`checked`, `disabled`, and `focused`. Native `:checked` and `:disabled` drive
-state without script.
+`tone`, `checked`, `disabled`, and `focused`. `tone="action"` paints the checked
+track in the theme action colour. Native `:checked` and `:disabled` drive state
+without script.
 
 ```astro
 <SpLabel htmlFor="alerts">Email alerts</SpLabel>

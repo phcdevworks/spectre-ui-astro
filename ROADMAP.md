@@ -13,11 +13,11 @@ file does not restate delivered work.
 
 ## System Phase Context
 
-| Package                         | Current state                                                                   |
-| ------------------------------- | ------------------------------------------------------------------------------- |
-| `@phcdevworks/spectre-tokens`   | v4.15.0 — current adapter peer baseline                                         |
-| `@phcdevworks/spectre-ui`       | v5.8.0 — current adapter recipe baseline                                        |
-| `@phcdevworks/spectre-ui-astro` | v4.14.0 — full UI 5.8.0 parity                                           |
+| Package                         | Current state                                             |
+| ------------------------------- | --------------------------------------------------------- |
+| `@phcdevworks/spectre-tokens`   | v4.16.0 — current adapter peer baseline                   |
+| `@phcdevworks/spectre-ui`       | v5.10.0 — current adapter recipe baseline                 |
+| `@phcdevworks/spectre-ui-astro` | v4.15.0 — full UI 5.10.0 parity                           |
 
 ---
 
@@ -50,6 +50,7 @@ file does not restate delivered work.
 | 23    | spectre-components 1.23.0 and full `spectre-ui@5.5.0` parity — child-theme options (`SpText` `leading`/accent variants, `SpButton` `accentOutline`, `SpStepper` `tone`, `accentColor="accent"` rails), `SpQuote`, `SpStat`, `SpSectionHead`, Phase 17 element coverage (`SpProse` `accentMarkers`); peers raised to `spectre-ui@^5.5.0` and `spectre-tokens@^4.13.0`                                                                                                                                                                                    | 4.12.0      |
 | 24    | Full `spectre-ui@5.7.0` recipe and utility parity — `SpLink`, `SpDivider`, `SpSurface`; 13 helper-only utility families (spacing, layout, color, palette, border, shadow, opacity, z-index, icon-size, aspect-ratio, elevation, motion, chart-color) under the new `utilityFamilies` contract category; `SpText` `fontSize`/`tracking`/`decoration`/`underlineOffset`/`tabularNums`/`balance` and `7xl`–`9xl`; responsive `SpGrid` columns; `spectreThemeModes`/`spectreDensityModes`; peers raised to `spectre-ui@^5.7.0` and `spectre-tokens@^4.14.0` | 4.13.0      |
 | 25    | spectre-components 1.25.0 and full `spectre-ui@5.8.0` parity — `SpIcon` over the upstream icon sets (Lucide, MDI, Simple Icons, Font Awesome); `action` colour on `SpButton`/`SpQuote`/`SpFooter` and `SpStat` `unitTone`; `SpProse` `size`; `SpIconBox` `iconSize`; `SpSidebarGroup` chevron, `content` slot, and `hovered`/`focused`; `SpSidebarToggle` `hovered`/`focused`; peers raised to `spectre-ui@^5.8.0` and `spectre-tokens@^4.15.0`                                                                                                         | 4.14.0      |
+| 26    | spectre-components 1.26.0 and full `spectre-ui@5.10.0` parity — `SpSwitch` `tone`, `SpNav`/`SpFooter` `linkTone`, `action` values on `SpButton`/`SpCard`/`SpFooter`/`SpText`/`SpLink`; `SwitchTone`/`NavLinkTone`/`FooterLinkTone` re-exports; `SpSectionHead` `description` slot; peers raised to `spectre-ui@^5.10.0` and `spectre-tokens@^4.16.0`                                                                                                                                                                                                    | 4.15.0      |
 
 ---
 

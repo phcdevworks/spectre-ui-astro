@@ -36,7 +36,10 @@ const classes = getSectionHeadClasses(omitUndefined({ layout, align }));
 const finalClass = [classes, className].filter(Boolean).join(" ");
 const hasAccessibleName = Boolean(ariaLabel || ariaLabelledby);
 const hasTitle = Astro.slots.has("eyebrow") || Astro.slots.has("title");
-const hasLead = Astro.slots.has("default") || Astro.slots.has("actions");
+const hasLead =
+  Astro.slots.has("description") ||
+  Astro.slots.has("default") ||
+  Astro.slots.has("actions");
 ---
 
 <Tag
@@ -59,6 +62,7 @@ const hasLead = Astro.slots.has("default") || Astro.slots.has("actions");
   {
     hasLead && (
       <div class={getSectionHeadLeadClasses()}>
+        <slot name="description" />
         <slot />
         <slot name="actions" />
       </div>
