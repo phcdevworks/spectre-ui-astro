@@ -136,7 +136,9 @@ Use this checklist before cutting every release (tag + GitHub Release).
    changelog content — `--notes` inline freeform text is never used, even for
    a short release. The GitHub Release title must match the changelog
    release title exactly.
-6. `npm publish` is **not** run by Codex — that stays with Bradley Potts.
+6. `npm publish` is **not** run by Codex — that stays with Bradley Potts, who
+   runs the manual `Publish to npm` workflow from the Actions tab once the tag
+   is pushed.
 7. Handoff summary prepared for Bradley Potts, including the npm publish
    step still pending his action.
 

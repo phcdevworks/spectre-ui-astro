@@ -6,6 +6,17 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+### Added
+
+- A manual `Publish to npm` GitHub Actions workflow publishes a tagged release
+  through npm Trusted Publishing (OIDC), so no npm token is stored. It refuses
+  to publish a version without a `v<version>` tag or one already on npm.
+
+### Changed
+
+- `npm publish` now runs the full `npm run check` gate first through the
+  `prepublishOnly` script (after `npm run clean`), instead of only the build.
+
 ## [4.15.0] - 2026-12-02
 
 **Release Title:** Action Theme and Slot Parity

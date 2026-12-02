@@ -152,7 +152,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "clean": "rm -rf dist",
-    "prepublishOnly": "npm run clean && npm run build",
+    "prepublishOnly": "npm run clean && npm run check",
     "prepack": "npm run build",
     "validate:readme": "node --experimental-strip-types scripts/validate-readme-contract.ts",
     "validate:changelog": "node --experimental-strip-types scripts/validate-changelog-contract.ts",
