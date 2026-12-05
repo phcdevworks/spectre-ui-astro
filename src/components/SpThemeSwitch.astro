@@ -1,0 +1,106 @@
+---
+import type { SwitchRecipeOptions } from "@phcdevworks/spectre-ui";
+import SpStack from "./SpStack.astro";
+import SpSwitch from "./SpSwitch.astro";
+
+interface SpThemeSwitchProps extends Pick<SwitchRecipeOptions, "size" | "tone"> {
+  label?: string;
+  storageKey?: string;
+  switchId?: string;
+  class?: string;
+  id?: string;
+
+  [key: string]: unknown;
+}
+
+const {
+  label = "Dark theme",
+  storageKey = "spectre-theme",
+  switchId,
+  size,
+  tone,
+  class: className,
+  id,
+  ...rest
+} = Astro.props as SpThemeSwitchProps;
+---
+
+{/* Hidden until the script runs: without JavaScript the switch could do
+    nothing, and the page still follows the OS theme. */}
+<SpStack
+  direction="horizontal"
+  align="center"
+  gap="sm"
+  class={className}
+  id={id}
+  hidden
+  data-sp-theme-switch
+  data-sp-theme-storage-key={storageKey}
+  {...rest}
+>
+  <slot name="light" />
+  <SpSwitch id={switchId} size={size} tone={tone} aria-label={label} />
+  <slot name="dark" />
+</SpStack>
+
+<script>
+  const root = document.documentElement;
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+
+  function isDark() {
+    const theme = root.dataset.spectreTheme;
+    return theme === "dark" || (theme !== "light" && systemDark.matches);
+  }
+
+  function controls() {
+    return document.querySelectorAll<HTMLElement>("[data-sp-theme-switch]");
+  }
+
+  function syncThemeSwitches() {
+    const dark = isDark();
+    controls().forEach((control) => {
+      const toggle = control.querySelector<HTMLInputElement>('input[role="switch"]');
+      if (toggle) toggle.checked = dark;
+    });
+  }
+
+  function bindThemeSwitch(control: HTMLElement) {
+    if (control.dataset.spThemeSwitchBound === "true") return;
+    const toggle = control.querySelector<HTMLInputElement>('input[role="switch"]');
+    if (!toggle) return;
+    control.dataset.spThemeSwitchBound = "true";
+
+    toggle.addEventListener("change", () => {
+      const theme = toggle.checked ? "dark" : "light";
+      root.dataset.spectreTheme = theme;
+      try {
+        localStorage.setItem(control.dataset.spThemeStorageKey ?? "spectre-theme", theme);
+      } catch {
+        // Storage can be unavailable (private mode, blocked cookies); the
+        // choice then lasts for this page only.
+      }
+      syncThemeSwitches();
+    });
+
+    control.hidden = false;
+  }
+
+  function bindThemeSwitches() {
+    controls().forEach(bindThemeSwitch);
+    syncThemeSwitches();
+  }
+
+  systemDark.addEventListener("change", syncThemeSwitches);
+
+  window.addEventListener("storage", (event) => {
+    const watched = Array.from(controls()).some(
+      (control) => (control.dataset.spThemeStorageKey ?? "spectre-theme") === event.key,
+    );
+    if (!watched || (event.newValue !== "light" && event.newValue !== "dark")) return;
+    root.dataset.spectreTheme = event.newValue;
+    syncThemeSwitches();
+  });
+
+  bindThemeSwitches();
+  document.addEventListener("astro:page-load", bindThemeSwitches);
+</script>

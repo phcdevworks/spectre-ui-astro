@@ -1,0 +1,77 @@
+---
+import type { TextRecipeOptions } from "@phcdevworks/spectre-ui";
+import { getShimmerClasses, getTextClasses } from "@phcdevworks/spectre-ui";
+import { omitUndefined } from "./sp-recipe-options.shared";
+
+type SpShimmerTextElement = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span";
+
+interface SpShimmerTextProps extends TextRecipeOptions {
+  as?: SpShimmerTextElement;
+  class?: string;
+  id?: string;
+  "aria-label"?: string;
+  "aria-describedby"?: string;
+
+  [key: string]: unknown;
+}
+
+const {
+  as: Tag = "span",
+  size,
+  variant,
+  family,
+  transform,
+  weight,
+  leading,
+  fontSize,
+  tracking,
+  decoration,
+  underlineOffset,
+  tabularNums,
+  balance,
+  pretty,
+  breakAnywhere,
+  gradient,
+  class: className,
+  id,
+  "aria-label": ariaLabel,
+  "aria-describedby": ariaDescribedby,
+  ...rest
+} = Astro.props as SpShimmerTextProps;
+
+const finalClass = [
+  getTextClasses(
+    omitUndefined({
+      size,
+      variant,
+      family,
+      transform,
+      weight,
+      leading,
+      fontSize,
+      tracking,
+      decoration,
+      underlineOffset,
+      tabularNums,
+      balance,
+      pretty,
+      breakAnywhere,
+      gradient,
+    }),
+  ),
+  getShimmerClasses({ target: "text" }),
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Tag
+  class={finalClass}
+  id={id}
+  aria-label={ariaLabel}
+  aria-describedby={ariaDescribedby}
+  {...rest}
+>
+  <slot />
+</Tag>

@@ -130,6 +130,7 @@ src/
     SpNavLinks.astro
     SpOffcanvas.astro
     SpPagination.astro
+    SpPattern.astro
     SpPopover.astro
     SpPricingCard.astro
     SpProgress.astro
@@ -141,6 +142,7 @@ src/
     SpSection.astro
     SpSectionHead.astro
     SpSelect.astro
+    SpShimmerText.astro
     SpSidebar.astro
     SpSidebarGroup.astro
     SpSidebarHeader.astro
@@ -161,6 +163,8 @@ src/
     SpTestimonial.astro
     SpText.astro
     SpTextarea.astro
+    SpThemeScript.astro
+    SpThemeSwitch.astro
     SpToast.astro
     SpTooltip.astro
     sp-icon.shared.ts
@@ -312,8 +316,9 @@ logic here.
 
 ## Roadmap Priorities
 
-Phases 1 through 25 are released (current version `4.14.0`; see `package.json`
-and `CHANGELOG.md`). Phase 25 delivered full `spectre-ui@5.8.0` recipe parity,
-including `SpIcon`. New family or contract work opens
+Phases 1 through 27 are released (current version `4.16.0`; see `package.json`
+and `CHANGELOG.md`). Phase 27 delivered full `spectre-ui@5.11.0` parity,
+including `SpPattern`, `SpShimmerText`, and the `SpThemeSwitch`/`SpThemeScript`
+pair. New family or contract work opens
 only after its upstream recipe or typed contract is published. Check
 `ROADMAP.md` and `TODO.md` for exact scope before starting work.

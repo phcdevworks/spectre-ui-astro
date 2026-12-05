@@ -29,6 +29,9 @@ const {
   underlineOffset,
   tabularNums,
   balance,
+  pretty,
+  breakAnywhere,
+  gradient,
   class: className,
   id,
   "aria-label": ariaLabel,
@@ -50,6 +53,9 @@ const classes = getTextClasses(
     underlineOffset,
     tabularNums,
     balance,
+    pretty,
+    breakAnywhere,
+    gradient,
   }),
 );
 const finalClass = [classes, className].filter(Boolean).join(" ");

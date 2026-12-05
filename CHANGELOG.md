@@ -6,13 +6,58 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [4.16.0] - 2026-12-05
+
+**Release Title:** Pattern, Shimmer, and Theme Controls
+
+Contract change type: additive
+
 ### Added
 
+- Full `@phcdevworks/spectre-ui` 5.11.0 parity:
+  - `SpPattern` renders the decorative pattern layer: an `aria-hidden` element
+    on `getPatternClasses` (`pattern`, `density`, `weight`, `opacity`), with
+    `fade` through `getFadeClasses`, `shimmer` through
+    `getShimmerClasses({ target: 'pattern' })`, and colour through `variant`
+    (a text role, such as `actionRail`) or `color` (a palette hue). Upstream
+    paints the tile with a CSS mask in `currentColor`, so there is no inline
+    SVG and no per-instance id; any number can share a page. Requested by two
+    downstream web integrations that hand-build a hero dot grid.
+  - `SpShimmerText` renders text with the upstream text shimmer
+    (`getShimmerClasses({ target: 'text' })`) on top of every `SpText`
+    option. It stops for reduced motion and shows plain text in forced-colors
+    mode. Requested by the same integrations for an error page status code.
+  - `SpText` forwards `pretty`, `breakAnywhere`, and `gradient`; `family`
+    (`heading`, `body`) and `variant="actionRail"` pass through the upstream
+    types with no adapter change.
+  - `SpProse` forwards `linkTone` (`action`), which paints plain links in the
+    theme action colour.
+  - Re-exported `getPatternClasses`, `getFadeClasses`, `getShimmerClasses`,
+    and `getPrintClasses` as helpers, with the `PatternName`,
+    `PatternDensity`, `PatternWeight`, `PatternOpacity`,
+    `PatternRecipeOptions`, `Fade`, `FadeRecipeOptions`, `ShimmerTarget`,
+    `ShimmerRecipeOptions`, `PrintRecipeOptions`, and `ProseLinkTone` types.
+    The contract declares `pattern` stable and `fade`, `shimmer`, and `print`
+    as utility families.
+- `SpThemeSwitch`, an `SpSwitch` that sets `data-spectre-theme` on `<html>`,
+  saves the choice in `localStorage` (`storageKey`, default `spectre-theme`),
+  and follows the OS theme until the visitor chooses. It renders `hidden` until
+  its script runs, relying on the `spectre-ui` 5.11.0 rule that makes
+  `[hidden]` win over display utilities. `light` and `dark` slots hold icons.
+  Switches on one page, and in other tabs, stay in step. `SpThemeScript` is the
+  matching inline `<head>` snippet that applies a saved choice before first
+  paint. Requested by two downstream web integrations that hand-roll both.
 - A manual `Publish to npm` GitHub Actions workflow publishes a tagged release
   through npm Trusted Publishing (OIDC), so no npm token is stored. It refuses
   to publish a version without a `v<version>` tag or one already on npm.
 
 ### Changed
+
+- Peer ranges raised to `@phcdevworks/spectre-ui@^5.11.0` and
+  `@phcdevworks/spectre-tokens@^4.17.0`, for the decorative pattern layer and
+  the `[hidden]` base rule. Consumers also pick up the upstream `text-wrap:
+  pretty` base rule and accordion panels that print open, with no adapter
+  change.
 
 - `npm publish` now runs the full `npm run check` gate first through the
   `prepublishOnly` script (after `npm run clean`), instead of only the build.

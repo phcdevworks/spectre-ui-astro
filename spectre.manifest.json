@@ -88,6 +88,7 @@
         "./components/SpNavLinks.astro",
         "./components/SpOffcanvas.astro",
         "./components/SpPagination.astro",
+        "./components/SpPattern.astro",
         "./components/SpPopover.astro",
         "./components/SpPricingCard.astro",
         "./components/SpProgress.astro",
@@ -99,6 +100,7 @@
         "./components/SpSection.astro",
         "./components/SpSectionHead.astro",
         "./components/SpSelect.astro",
+        "./components/SpShimmerText.astro",
         "./components/SpSidebar.astro",
         "./components/SpSidebarGroup.astro",
         "./components/SpSidebarHeader.astro",
@@ -119,6 +121,8 @@
         "./components/SpTestimonial.astro",
         "./components/SpText.astro",
         "./components/SpTextarea.astro",
+        "./components/SpThemeScript.astro",
+        "./components/SpThemeSwitch.astro",
         "./components/SpToast.astro",
         "./components/SpTooltip.astro"
       ],
@@ -153,6 +157,7 @@
       "description": "Layer 2 styling contract.",
       "exports": [
         ".",
+        "./patterns",
         "./index.css",
         "./base.css",
         "./components.css",

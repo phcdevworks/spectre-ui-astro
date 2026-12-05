@@ -147,12 +147,15 @@ describe('spectre-ui 5.7.0 utility helpers', () => {
     'getChartColorClasses',
     'getColorClasses',
     'getElevationClasses',
+    'getFadeClasses',
     'getIconSizeClasses',
     'getLayoutClasses',
     'getMotionClasses',
     'getOpacityClasses',
     'getPaletteClasses',
+    'getPrintClasses',
     'getShadowClasses',
+    'getShimmerClasses',
     'getSpacingClasses',
     'getZIndexClasses'
   ] as const

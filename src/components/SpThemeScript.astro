@@ -1,0 +1,26 @@
+---
+interface SpThemeScriptProps {
+  storageKey?: string;
+}
+
+const { storageKey = "spectre-theme" } = Astro.props as SpThemeScriptProps;
+---
+
+{/* Place in <head>: applies a saved SpThemeSwitch choice before first
+    paint, so the page never flashes the OS theme first. */}
+<script is:inline define:vars={{ storageKey }}>
+  (() => {
+    const apply = () => {
+      try {
+        const theme = localStorage.getItem(storageKey);
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.spectreTheme = theme;
+        }
+      } catch {
+        // Storage unavailable: the page follows the OS theme.
+      }
+    };
+    apply();
+    document.addEventListener("astro:after-swap", apply);
+  })();
+</script>

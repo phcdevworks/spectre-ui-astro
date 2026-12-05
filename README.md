@@ -16,7 +16,7 @@ hand-rolling markup or styling against the recipes directly.
 | Project team           | `project-design`                |
 | Repository role        | Spectre L3b Astro adapter       |
 | Package/artifact       | `@phcdevworks/spectre-ui-astro` |
-| Current version/status | 4.15.0                          |
+| Current version/status | 4.16.0                          |
 
 ## Standard Workflow
 
@@ -539,6 +539,9 @@ renders only when one of its slots is populated. Typography comes from `SpText`,
 | `underlineOffset` | `TextUnderlineOffset`                                           | —       | `"sm"` \| `"md"` \| `"lg"` underline offset                                                                                    |
 | `tabularNums`     | `boolean`                                                       | —       | Tabular (fixed-width) numerals                                                                                                 |
 | `balance`         | `boolean`                                                       | —       | Balanced line wrapping                                                                                                         |
+| `pretty`          | `boolean`                                                       | —       | `text-wrap: pretty`, so running text does not end on a lone word                                                              |
+| `breakAnywhere`   | `boolean`                                                       | —       | `overflow-wrap: anywhere`, for long URLs and identifiers                                                                       |
+| `gradient`        | `boolean`                                                       | —       | Paints the text with the theme action gradient; plain text in forced-colors mode                                               |
 | `id`              | `string`                                                        | —       | Element id                                                                                                                     |
 | `class`           | `string`                                                        | —       | Additional CSS classes                                                                                                         |
 
@@ -557,7 +560,9 @@ The default slot renders any child content. `SpText` maps directly to
 `getTextClasses`; use its `as` prop to render any heading level or `p`/`span`
 when text-recipe styling is appropriate. Use `SpHeading` for the dedicated
 heading recipe. `variant` also takes the `"accent"`, `"onSurfaceAccent"`,
-`"onInverseBrand"`, and `"onInverseAccent"` roles.
+`"onInverseBrand"`, `"onInverseAccent"`, and `"actionRail"` (the card and footer
+rail shade) roles. `family="heading"` and `family="body"` read the role font
+families, for a wordmark that should look like a heading without being one.
 
 ---
 
@@ -1813,7 +1818,9 @@ so the document outline and the visual scale can differ.
 `as` for `div`, `article`, `section`, `main`, or `aside`. Set `accentMarkers` to
 colour list markers with the accent role instead of the muted one. Set `size`
 (`md` | `lg` | `xl`) to set the body text size; omitted inherits the surrounding
-size. Edit marks (`<del>`, `<ins>`, `<s>`), description lists, `<figcaption>`,
+size. Set `linkTone="action"` to paint plain links (an `<a>` without a class, as
+rendered Markdown produces) in the theme action colour in every state. Edit
+marks (`<del>`, `<ins>`, `<s>`), description lists, `<figcaption>`,
 `<caption>`, underlines, `<meter>`, and syntax highlighting inside `<pre>` come
 from the upstream base and prose styles with no extra props.
 
@@ -1869,6 +1876,52 @@ without script.
 ```astro
 <SpLabel htmlFor="alerts">Email alerts</SpLabel>
 <SpSwitch id="alerts" name="alerts" checked />
+```
+
+### SpThemeSwitch
+
+`SpThemeSwitch` is an `SpSwitch` that sets `data-spectre-theme` on `<html>` to
+`dark` or `light`, saves the choice in `localStorage`, and follows the OS theme
+until the visitor chooses. It renders `hidden` and its script reveals it, so
+without JavaScript nothing shows and the page follows the OS. Several switches
+on one page stay in step, and so do other open tabs.
+
+| Prop         | Type                    | Default           | Description                                     |
+| ------------ | ----------------------- | ----------------- | ----------------------------------------------- |
+| `label`      | `string`                | `"Dark theme"`    | Accessible name of the switch                   |
+| `storageKey` | `string`                | `"spectre-theme"` | `localStorage` key; match it in `SpThemeScript` |
+| `switchId`   | `string`                | —                 | `id` of the inner switch input                  |
+| `size`       | `SwitchSize`            | —                 | Forwarded to `SpSwitch`                         |
+| `tone`       | `SwitchTone`            | —                 | Forwarded to `SpSwitch`                         |
+| `id`         | `string`                | —                 | Wrapper id                                      |
+| `class`      | `string`                | —                 | Additional wrapper classes                      |
+
+The `light` and `dark` slots render before and after the switch, for icons.
+
+### SpThemeScript
+
+`SpThemeScript` is the inline snippet that applies a saved `SpThemeSwitch`
+choice before first paint, so the page never flashes the OS theme first. Place
+it in `<head>` and give it the same `storageKey` as the switch. It reapplies
+the choice after Astro view-transition swaps.
+
+```astro
+---
+import { SpIcon, SpThemeScript, SpThemeSwitch } from '@phcdevworks/spectre-ui-astro'
+import { Moon, Sun } from '@phcdevworks/spectre-ui/icons'
+---
+
+<html lang="en" data-spectre-theme="system">
+  <head>
+    <SpThemeScript />
+  </head>
+  <body>
+    <SpThemeSwitch tone="action">
+      <SpIcon slot="light" icon={Sun} size="md" />
+      <SpIcon slot="dark" icon={Moon} size="md" />
+    </SpThemeSwitch>
+  </body>
+</html>
 ```
 
 ### SpChoiceCard
@@ -1930,6 +1983,47 @@ It supports `button` and `a` roots and forwards `fullWidth`, `disabled`,
   <svg slot="icon" aria-hidden="true"><!-- provider logo --></svg>
   Continue with Provider
 </SpExternalAuthButton>
+```
+
+### SpPattern
+
+`SpPattern` renders a decorative pattern layer: an empty `aria-hidden` element
+on `getPatternClasses`, painted in `currentColor` through a CSS mask, so it
+needs no SVG ids and any number can share a page. Size and place it with layout
+helpers or your own `class`.
+
+| Prop      | Type             | Default  | Description                                                                 |
+| --------- | ---------------- | -------- | --------------------------------------------------------------------------- |
+| `as`      | `"div" \| "span"` | `"div"`  | Rendered element                                                            |
+| `pattern` | `PatternName`    | `"dots"` | One of the 16 tiles in `@phcdevworks/spectre-ui/patterns`                   |
+| `density` | `PatternDensity` | `"md"`   | Tile size (`sm`–`xl`)                                                       |
+| `weight`  | `PatternWeight`  | `"md"`   | Dot radius and line weight for `dots`, `grid`, `horizontal`, and `vertical` |
+| `opacity` | `PatternOpacity` | `"muted"`| `subtle` \| `muted` \| `strong`                                              |
+| `fade`    | `Fade`           | —        | Fade mask: `radial`, an edge, or a corner, through `getFadeClasses`         |
+| `shimmer` | `boolean`        | `false`  | Sweeps a band across the pattern; stops for reduced motion                  |
+| `variant` | `TextVariant`    | —        | Colour from a text role, e.g. `"action"` or `"actionRail"`                  |
+| `color`   | `PaletteColor`   | —        | Colour from a palette hue, through `getPaletteClasses`                      |
+| `class`   | `string`         | —        | Additional classes, e.g. position and size                                  |
+
+```astro
+<SpPattern
+  pattern="dots"
+  fade="bottomRight"
+  shimmer
+  variant="actionRail"
+  class={getLayoutClasses({ position: 'absolute', inset: 'all' })}
+/>
+```
+
+### SpShimmerText
+
+`SpShimmerText` renders text with a light band sweeping across it
+(`getShimmerClasses({ target: 'text' })`), on top of every `SpText` option. It
+defaults to a `<span>`; use `as` for a heading or paragraph. The sweep stops for
+`prefers-reduced-motion`, and forced-colors mode shows plain text.
+
+```astro
+<SpShimmerText as="h1" size="9xl">404</SpShimmerText>
 ```
 
 ### SpPopover
@@ -2253,6 +2347,7 @@ const links = [
 | `getNavLinkClasses`                   | Individual nav link                               |
 | `getOffcanvas*Classes`                | Offcanvas panel and backdrop structure            |
 | `getPagination*Classes`               | Pagination root, items, and ellipsis              |
+| `getPatternClasses`                   | Decorative pattern layer                          |
 | `getPopover*Classes`                  | Popover root, header, body, and arrow             |
 | `getPricingCardClasses`               | Pricing card root classes                         |
 | `getPricingCardBadgeClasses`          | Pricing card badge wrapper                        |
@@ -2329,6 +2424,9 @@ import { SpCard, getLayoutClasses, getSpacingClasses } from '@phcdevworks/spectr
 | `getElevationClasses`   | `flat`, `raised`, `overlay`, and `modal` (surface + shadow + z-index) |
 | `getMotionClasses`      | Animation, transition, duration, and easing                           |
 | `getChartColorClasses`  | Chart fill, stroke, background, text, and border roles                |
+| `getFadeClasses`        | Fade masks (radial, edges, corners) for patterns, images, sections    |
+| `getShimmerClasses`     | Ambient shimmer sweep across a pattern or text                        |
+| `getPrintClasses`       | Hide in print, keep on one page, print external link targets          |
 
 `spectreThemeModes` and `spectreDensityModes` (typed `SpectreThemeMode` and
 `SpectreDensityMode`) list every `data-spectre-theme` and `data-spectre-density`
@@ -2564,6 +2662,7 @@ Each component family is classified by its support status in this adapter.
 | nav                  | **stable**  | Full prop, slot, ARIA, and SSR coverage                            |
 | offcanvas            | **stable**  | Controlled panel, backdrop, slot, ARIA, and SSR coverage           |
 | pagination           | **stable**  | Range, link-template, ARIA, and SSR coverage                       |
+| pattern              | **stable**  | Pattern/density/weight/opacity, fade, shimmer, colour, and SSR     |
 | popover              | **stable**  | Placement/open, header/body/arrow, ARIA, and SSR coverage          |
 | pricing-card         | **stable**  | Full prop, slot, ARIA, and SSR coverage                            |
 | progress             | **stable**  | Determinate/indeterminate, label, ARIA, and SSR coverage           |
@@ -2596,12 +2695,15 @@ Each component family is classified by its support status in this adapter.
 | chart-color          | **utility** | `getChartColorClasses` helper; no component                        |
 | color                | **utility** | `getColorClasses` helper; no component                             |
 | elevation            | **utility** | `getElevationClasses` helper; no component                         |
+| fade                 | **utility** | `getFadeClasses` helper; no component                              |
 | icon-size            | **utility** | `getIconSizeClasses` helper; no component                          |
 | layout               | **utility** | `getLayoutClasses` helper; no component                            |
 | motion               | **utility** | `getMotionClasses` helper; no component                            |
 | opacity              | **utility** | `getOpacityClasses` helper; no component                           |
 | palette              | **utility** | `getPaletteClasses` helper; no component                           |
+| print                | **utility** | `getPrintClasses` helper; no component                             |
 | shadow               | **utility** | `getShadowClasses` helper; no component                            |
+| shimmer              | **utility** | `getShimmerClasses` helper; `SpShimmerText` covers text            |
 | spacing              | **utility** | `getSpacingClasses` helper; no component                           |
 | z-index              | **utility** | `getZIndexClasses` helper; no component                            |
 

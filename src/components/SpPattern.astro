@@ -1,0 +1,58 @@
+---
+import type {
+  Fade,
+  PaletteColor,
+  PatternRecipeOptions,
+  TextVariant,
+} from "@phcdevworks/spectre-ui";
+import {
+  getFadeClasses,
+  getPaletteClasses,
+  getPatternClasses,
+  getShimmerClasses,
+  getTextClasses,
+} from "@phcdevworks/spectre-ui";
+import { omitUndefined } from "./sp-recipe-options.shared";
+
+type SpPatternElement = "div" | "span";
+
+interface SpPatternProps extends PatternRecipeOptions {
+  as?: SpPatternElement;
+  fade?: Fade;
+  shimmer?: boolean;
+  color?: PaletteColor;
+  variant?: TextVariant;
+  class?: string;
+  id?: string;
+
+  [key: string]: unknown;
+}
+
+const {
+  as: Tag = "div",
+  pattern,
+  density,
+  weight,
+  opacity,
+  fade,
+  shimmer = false,
+  color,
+  variant,
+  class: className,
+  id,
+  ...rest
+} = Astro.props as SpPatternProps;
+
+const finalClass = [
+  getPatternClasses(omitUndefined({ pattern, density, weight, opacity })),
+  fade ? getFadeClasses({ fade }) : undefined,
+  shimmer ? getShimmerClasses({ target: "pattern" }) : undefined,
+  variant ? getTextClasses({ variant }) : undefined,
+  color ? getPaletteClasses({ text: color }) : undefined,
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Tag class={finalClass} id={id} aria-hidden="true" {...rest}></Tag>
