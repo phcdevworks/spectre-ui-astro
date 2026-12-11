@@ -66,6 +66,7 @@ const recipeRuntimeExports = [
   'getChartColorClasses',
   'getCheckboxClasses',
   'getChoiceCardClasses',
+  'getCodeTokenClasses',
   'getColorClasses',
   'getContainerClasses',
   'getDatepickerClasses',

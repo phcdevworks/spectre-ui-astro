@@ -145,6 +145,7 @@ describe('spectre-ui 5.7.0 utility helpers', () => {
     'getAspectRatioClasses',
     'getBorderClasses',
     'getChartColorClasses',
+    'getCodeTokenClasses',
     'getColorClasses',
     'getElevationClasses',
     'getFadeClasses',

@@ -6,6 +6,52 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [4.17.0] - 2026-12-11
+
+**Release Title:** Typed Components and Surface Parity
+
+Contract change type: additive
+
+### Added
+
+- Consumers now get type-checked component props. The build emits a
+  declaration for each component, `dist/components/<Name>.d.ts`, in Astro's
+  own `(_props: Props) => any` shape, plus declarations for the shared
+  helpers, and `dist/index.d.ts` re-exports the components from those
+  instead of the `.astro` files that `astro check` treated as untyped from
+  `node_modules`. Each component's props type is exported as
+  `<Name>Props`, for example `SpStackProps`. `<SpStack gap="huge">` is now
+  a build error instead of a runtime warning. Requested by a downstream
+  integration.
+- Full `@phcdevworks/spectre-ui` 5.12.0 / `spectre-tokens` 4.19.0 parity,
+  matching `spectre-components` 1.28.0:
+  - `SpStack` accepts `gap="xxs"` (2px) and `gap="xs"` (4px), for a title and
+    its subtitle. Upstream types carry the new steps; no adapter change.
+  - `SpContainer` forwards `align` (`center` | `start`); `start` keeps the max width but
+    sits at the start edge, so a `maxWidth="prose"` column lines up with a
+    hero above it.
+  - `SpListGroup` forwards `inset` (`none`), which drops the items' inline
+    padding so a list in a padded card lines up with the card's heading. It
+    works with and without `flush`.
+  - `SpSurface` forwards `gradient` (`action`), which paints the action surface
+    gradient over the solid `surface` fallback. `SpText` accepts
+    `variant="onGradientAction"`, its accessible text pairing, through the
+    upstream types.
+  - Re-exported `getCodeTokenClasses` with `CodeTokenRole` and
+    `CodeTokenRecipeOptions`, plus the `ContainerAlign`, `ListGroupInset`, and
+    `SurfaceGradient` types. The contract declares `code-token` as a utility
+    family.
+
+### Changed
+
+- Peer ranges raised to `@phcdevworks/spectre-ui@^5.12.0` and
+  `@phcdevworks/spectre-tokens@^4.19.0`. Consumers also pick up, with no
+  adapter change: `h4`–`h6` headings at weight 700, Shiki and Astro code
+  blocks highlighted on the `--sp-code-syntax-*` roles, pre-upgrade layout for
+  `spectre-components` hosts, `.sp-container` in `@layer components` (spacing
+  utilities now override it), and the upstream prose blockquote, autofill, and
+  corner fade fixes.
+
 ## [4.16.0] - 2026-12-05
 
 **Release Title:** Pattern, Shimmer, and Theme Controls

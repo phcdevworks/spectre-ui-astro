@@ -1,5 +1,5 @@
 {
-  "version": "4.16.0",
+  "version": "4.17.0",
   "rootExports": {
     "components": [
       "SpAccordion",
@@ -124,6 +124,7 @@
       "getChartColorClasses",
       "getCheckboxClasses",
       "getChoiceCardClasses",
+      "getCodeTokenClasses",
       "getColorClasses",
       "getContainerClasses",
       "getDatepickerClasses",
@@ -319,7 +320,10 @@
       "ChartColorRecipeOptions",
       "CheckboxRecipeOptions",
       "ChoiceCardRecipeOptions",
+      "CodeTokenRecipeOptions",
+      "CodeTokenRole",
       "ColorRecipeOptions",
+      "ContainerAlign",
       "ContainerMaxWidth",
       "ContainerPadding",
       "ContainerRecipeOptions",
@@ -397,6 +401,7 @@
       "LinkTone",
       "ListGroupAccentColor",
       "ListGroupAccentEdge",
+      "ListGroupInset",
       "ListGroupItemRecipeOptions",
       "ListGroupRecipeOptions",
       "LogoCloudFill",
@@ -501,6 +506,7 @@
       "StepperStepState",
       "StepperStepTone",
       "SurfaceBackground",
+      "SurfaceGradient",
       "SurfaceRecipeOptions",
       "SwitchRecipeOptions",
       "SwitchSize",
@@ -637,14 +643,14 @@
     "./components/SpTooltip.astro"
   ],
   "peerDependencies": {
-    "@phcdevworks/spectre-tokens": "^4.17.0",
-    "@phcdevworks/spectre-ui": "^5.11.0",
+    "@phcdevworks/spectre-tokens": "^4.19.0",
+    "@phcdevworks/spectre-ui": "^5.12.0",
     "astro": "^7.0.0",
     "typescript": "^5.0 || ^6.0 || ^7.0"
   },
   "upstreamBinding": {
     "package": "@phcdevworks/spectre-ui",
-    "peerRange": "^5.11.0"
+    "peerRange": "^5.12.0"
   },
   "thinAdapterInvariants": {
     "noLocalCssOwnership": true,
@@ -731,6 +737,7 @@
       "aspect-ratio",
       "border",
       "chart-color",
+      "code-token",
       "color",
       "elevation",
       "fade",

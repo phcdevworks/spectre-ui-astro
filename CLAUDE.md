@@ -316,9 +316,8 @@ logic here.
 
 ## Roadmap Priorities
 
-Phases 1 through 27 are released (current version `4.16.0`; see `package.json`
-and `CHANGELOG.md`). Phase 27 delivered full `spectre-ui@5.11.0` parity,
-including `SpPattern`, `SpShimmerText`, and the `SpThemeSwitch`/`SpThemeScript`
-pair. New family or contract work opens
-only after its upstream recipe or typed contract is published. Check
+Phases 1 through 28 are released (current version `4.17.0`; see `package.json`
+and `CHANGELOG.md`). Phase 28 delivered full `spectre-ui@5.12.0` parity and
+type-checked component props for package consumers. New family or contract work
+opens only after its upstream recipe or typed contract is published. Check
 `ROADMAP.md` and `TODO.md` for exact scope before starting work.

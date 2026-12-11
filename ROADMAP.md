@@ -15,9 +15,9 @@ file does not restate delivered work.
 
 | Package                         | Current state                                             |
 | ------------------------------- | --------------------------------------------------------- |
-| `@phcdevworks/spectre-tokens`   | v4.17.0 — current adapter peer baseline                   |
-| `@phcdevworks/spectre-ui`       | v5.11.0 — current adapter recipe baseline                 |
-| `@phcdevworks/spectre-ui-astro` | v4.16.0 — full UI 5.11.0 parity                           |
+| `@phcdevworks/spectre-tokens`   | v4.19.0 — current adapter peer baseline                   |
+| `@phcdevworks/spectre-ui`       | v5.12.0 — current adapter recipe baseline                 |
+| `@phcdevworks/spectre-ui-astro` | v4.17.0 — full UI 5.12.0 parity                           |
 
 ---
 
@@ -52,6 +52,7 @@ file does not restate delivered work.
 | 25    | spectre-components 1.25.0 and full `spectre-ui@5.8.0` parity — `SpIcon` over the upstream icon sets (Lucide, MDI, Simple Icons, Font Awesome); `action` colour on `SpButton`/`SpQuote`/`SpFooter` and `SpStat` `unitTone`; `SpProse` `size`; `SpIconBox` `iconSize`; `SpSidebarGroup` chevron, `content` slot, and `hovered`/`focused`; `SpSidebarToggle` `hovered`/`focused`; peers raised to `spectre-ui@^5.8.0` and `spectre-tokens@^4.15.0`                                                                                                         | 4.14.0      |
 | 26    | spectre-components 1.26.0 and full `spectre-ui@5.10.0` parity — `SpSwitch` `tone`, `SpNav`/`SpFooter` `linkTone`, `action` values on `SpButton`/`SpCard`/`SpFooter`/`SpText`/`SpLink`; `SwitchTone`/`NavLinkTone`/`FooterLinkTone` re-exports; `SpSectionHead` `description` slot; peers raised to `spectre-ui@^5.10.0` and `spectre-tokens@^4.16.0`                                                                                                                                                                                                    | 4.15.0      |
 | 27    | Full `spectre-ui@5.11.0` parity — `SpPattern` (decorative pattern layer with fade, shimmer, and colour), `SpShimmerText`, `SpText` `pretty`/`breakAnywhere`/`gradient`, `SpProse` `linkTone`; `fade`/`shimmer`/`print` utility families; `SpThemeSwitch` and `SpThemeScript` (downstream request); peers raised to `spectre-ui@^5.11.0` and `spectre-tokens@^4.17.0`                                                                                                                                                                                    | 4.16.0      |
+| 28    | spectre-components 1.28.0 and full `spectre-ui@5.12.0` parity — `SpStack` `xxs`/`xs` gaps, `SpContainer` `align`, `SpListGroup` `inset`, `SpSurface` `gradient` with the `SpText` `onGradientAction` pairing; `code-token` utility family (`getCodeTokenClasses`); peers raised to `spectre-ui@^5.12.0` and `spectre-tokens@^4.19.0`                                                                                                                                                                                                                    | 4.17.0      |
 
 ---
 

@@ -16,7 +16,7 @@ hand-rolling markup or styling against the recipes directly.
 | Project team           | `project-design`                |
 | Repository role        | Spectre L3b Astro adapter       |
 | Package/artifact       | `@phcdevworks/spectre-ui-astro` |
-| Current version/status | 4.16.0                          |
+| Current version/status | 4.17.0                          |
 
 ## Standard Workflow
 
@@ -401,6 +401,7 @@ const bleedClass = getCardBleedClasses({ edges: 'top', padded: 'md' })
 | ------------ | ------------------------------------------------------ | ------- | ---------------------------------------------------------------------- |
 | `maxWidth`   | `ContainerMaxWidth`                                    | —       | `"prose"` bounds content to a readable line length; `"wide"` widens it |
 | `padding`    | `ContainerPadding`                                     | —       | Inline padding step: `"sm"` `"md"` `"lg"`; omission keeps the default  |
+| `align`      | `ContainerAlign`                                       | —       | `"center"` (default) \| `"start"`, which sits at the start edge         |
 | `as`         | `"div" \| "section" \| "main" \| "article" \| "aside"` | `"div"` | Rendered element                                                       |
 | `id`         | `string`                                               | —       | Element id                                                             |
 | `aria-label` | `string`                                               | —       | Accessible label                                                       |
@@ -418,6 +419,10 @@ const bleedClass = getCardBleedClasses({ edges: 'top', padded: 'md' })
 <SpContainer maxWidth="prose">
   <p>Bounded to a readable line length.</p>
 </SpContainer>
+
+<SpContainer maxWidth="prose" align="start">
+  <p>A reading column that lines up with the hero above it.</p>
+</SpContainer>
 ```
 
 The default slot renders any child content.
@@ -431,7 +436,7 @@ The default slot renders any child content.
 | `direction`  | `StackDirection`                              | `"vertical"` | `"vertical"` \| `"horizontal"`                    |
 | `basis`      | `StackBasis`                                  | —            | `"sidebar"` gives the stack a fixed sidebar width |
 | `align`      | `StackAlign`                                  | `"center"`   | `"center"` \| `"stretch"` cross-axis alignment    |
-| `gap`        | `StackGap`                                    | `"md"`       | `"sm"` \| `"md"` \| `"lg"` spacing between items  |
+| `gap`        | `StackGap`                                    | `"md"`       | `"xxs"` \| `"xs"` \| `"sm"` \| `"md"` \| `"lg"`     |
 | `as`         | `"div" \| "section" \| "ul" \| "ol" \| "nav"` | `"div"`      | Rendered element                                  |
 | `id`         | `string`                                      | —            | Element id                                        |
 | `aria-label` | `string`                                      | —            | Accessible label                                  |
@@ -461,7 +466,15 @@ The default slot renders any child content.
   <p>Item one</p>
   <p>Item two</p>
 </SpStack>
+
+<SpStack gap="xxs">
+  <SpHeading level={3}>Title</SpHeading>
+  <SpText variant="muted">Subtitle</SpText>
+</SpStack>
 ```
+
+`gap="xxs"` (2px) and `gap="xs"` (4px) are the only steps below the 8px grid,
+for pairs that read as one unit, such as a title and its subtitle.
 
 The default slot renders any child content.
 
@@ -561,7 +574,8 @@ The default slot renders any child content. `SpText` maps directly to
 when text-recipe styling is appropriate. Use `SpHeading` for the dedicated
 heading recipe. `variant` also takes the `"accent"`, `"onSurfaceAccent"`,
 `"onInverseBrand"`, `"onInverseAccent"`, and `"actionRail"` (the card and footer
-rail shade) roles. `family="heading"` and `family="body"` read the role font
+rail shade) roles, and `"onGradientAction"`, the text pairing for
+`SpSurface gradient="action"`. `family="heading"` and `family="body"` read the role font
 families, for a wordmark that should look like a heading without being one.
 
 ---
@@ -1735,8 +1749,10 @@ Pass an `items` array of `{ label, href?, current? }`. Current items receive
 
 ### SpListGroup
 
-`SpListGroup` forwards `flush`, `horizontal`, `accent`, and `accentColor` and
-accepts `div`, `ul`, `ol`, or `nav` through `as`.
+`SpListGroup` forwards `flush`, `horizontal`, `accent`, `accentColor`, and
+`inset` and accepts `div`, `ul`, `ol`, or `nav` through `as`. `inset="none"`
+drops the items' inline padding, so a list in a padded card lines up with the
+card's heading; it works with and without `flush`.
 
 ### SpListGroupItem
 
@@ -1851,7 +1867,10 @@ dropdown menu or footer use `SpDropdownDivider` or `SpFooterDivider`.
 
 `SpSurface` paints a `--sp-surface-*` background role from `getSurfaceClasses`:
 `page`, `card`, `subtle`, `overlay`, `input`, `inverse`, or `hero`. `hover`,
-`selected`, and `active` add the matching interaction states. Use `as` for `div`
+`selected`, and `active` add the matching interaction states. `gradient="action"`
+paints the action surface gradient over the solid `surface` fallback; pair it
+with `SpText variant="onGradientAction"`, which holds 4.5:1 across the gradient
+in every action family and colour mode. Use `as` for `div`
 (default), `section`, `article`, `aside`, `header`, `footer`, or `li`. Spacing,
 borders, and elevation come from the utility helpers (see
 [Recipe Helpers](#recipe-helpers)).
@@ -1863,6 +1882,10 @@ import { SpSurface, getSpacingClasses } from '@phcdevworks/spectre-ui-astro'
 
 <SpSurface as="section" surface="subtle" class={getSpacingClasses({ p: 24 })}>
   Panel content
+</SpSurface>
+
+<SpSurface surface="inverse" gradient="action" class={getSpacingClasses({ p: 24 })}>
+  <SpText variant="onGradientAction" size="4xl" weight={700}>42%</SpText>
 </SpSurface>
 ```
 
@@ -2424,6 +2447,7 @@ import { SpCard, getLayoutClasses, getSpacingClasses } from '@phcdevworks/spectr
 | `getElevationClasses`   | `flat`, `raised`, `overlay`, and `modal` (surface + shadow + z-index) |
 | `getMotionClasses`      | Animation, transition, duration, and easing                           |
 | `getChartColorClasses`  | Chart fill, stroke, background, text, and border roles                |
+| `getCodeTokenClasses`   | Syntax highlighting on the `--sp-code-syntax-*` roles                 |
 | `getFadeClasses`        | Fade masks (radial, edges, corners) for patterns, images, sections    |
 | `getShimmerClasses`     | Ambient shimmer sweep across a pattern or text                        |
 | `getPrintClasses`       | Hide in print, keep on one page, print external link targets          |
@@ -2693,6 +2717,7 @@ Each component family is classified by its support status in this adapter.
 | aspect-ratio         | **utility** | `getAspectRatioClasses` helper; no component                       |
 | border               | **utility** | `getBorderClasses` helper; no component                            |
 | chart-color          | **utility** | `getChartColorClasses` helper; no component                        |
+| code-token           | **utility** | `getCodeTokenClasses` helper; no component                         |
 | color                | **utility** | `getColorClasses` helper; no component                             |
 | elevation            | **utility** | `getElevationClasses` helper; no component                         |
 | fade                 | **utility** | `getFadeClasses` helper; no component                              |

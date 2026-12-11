@@ -17,6 +17,7 @@ const {
   horizontal,
   accent,
   accentColor,
+  inset,
   as: Tag = "div",
   class: className,
   id,
@@ -25,7 +26,7 @@ const {
 } = Astro.props as SpListGroupProps;
 
 const finalClass = [
-  getListGroupClasses(omitUndefined({ flush, horizontal, accent, accentColor })),
+  getListGroupClasses(omitUndefined({ flush, horizontal, accent, accentColor, inset })),
   className,
 ]
   .filter(Boolean)

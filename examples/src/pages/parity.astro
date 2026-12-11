@@ -29,6 +29,8 @@ import {
   SpInputGroupAddon,
   SpLabel,
   SpLead,
+  SpListGroup,
+  SpListGroupItem,
   SpPopover,
   SpProgress,
   SpProse,
@@ -38,7 +40,10 @@ import {
   SpSidebarHeader,
   SpSidebarLink,
   SpStack,
+  SpSurface,
   SpSwitch,
+  SpText,
+  getSpacingClasses,
 } from "@phcdevworks/spectre-ui-astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
@@ -48,8 +53,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <SpStack gap="sm">
       <SpDisplay level={3} as="h1">Full recipe parity</SpDisplay>
       <SpLead>
-        Wrappers for every remaining Spectre UI 5.3.0 family: typography, form
-        controls, overlays, progress, and calendars.
+        Wrappers for every Spectre UI family through 5.12.0: typography, form
+        controls, overlays, progress, calendars, layout, and surfaces.
       </SpLead>
     </SpStack>
 
@@ -190,6 +195,33 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <SpFooterText>Built with Spectre.</SpFooterText>
         <SpFooterText muted>Example footer content.</SpFooterText>
       </SpFooter>
+    </SpSection>
+
+    <SpSection spacing="sm" gap="sm" aria-label="Layout and surfaces">
+      <SpHeading level="h2">Layout and surfaces</SpHeading>
+      <SpContainer maxWidth="prose" align="start" padding="sm">
+        <SpStack gap="xxs" align="stretch">
+          <SpHeading level="h4" as="h3">Start-aligned reading column</SpHeading>
+          <SpText variant="muted">A tight xxs gap keeps a title and subtitle together.</SpText>
+        </SpStack>
+      </SpContainer>
+      <SpGrid columns={2} gap="md">
+        <SpCard padded="lg">
+          <SpStack gap="xs" align="stretch">
+            <SpHeading level="h4" as="h3">Flush list</SpHeading>
+            <SpListGroup as="ul" inset="none" flush aria-label="Flush list">
+              <SpListGroupItem as="li">Lines up with the heading</SpListGroupItem>
+              <SpListGroupItem as="li">No inline padding</SpListGroupItem>
+            </SpListGroup>
+          </SpStack>
+        </SpCard>
+        <SpSurface surface="inverse" gradient="action" class={getSpacingClasses({ p: 24 })}>
+          <SpStack gap="xxs" align="stretch">
+            <SpText variant="onGradientAction" size="4xl" weight={700}>42%</SpText>
+            <SpText variant="onGradientAction">Faster builds after the migration</SpText>
+          </SpStack>
+        </SpSurface>
+      </SpGrid>
     </SpSection>
 
     <SpSection spacing="sm" gap="sm" aria-label="Datepicker">
