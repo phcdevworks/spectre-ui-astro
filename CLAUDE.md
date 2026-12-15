@@ -21,7 +21,6 @@ open and do not describe the work as shipped.
 
 **Package:** `@phcdevworks/spectre-ui-astro` **Layer:** L3b — Astro adapter
 **Human owner:** Bradley Potts **Primary AI developer:** Claude Code
-(claude-sonnet-4-6)
 
 This file is the authoritative implementation guide for Claude Code operating in
 this repository. Shared agent roles, package boundaries, validation rules, and
@@ -35,15 +34,14 @@ changes and architecture. Resolve implementation conflicts by referencing this
 file together with `AGENTS.md`, `src/index.ts`, `package.json`, and
 `scripts/validate-package-contract.ts`.
 
-## Git Access — Denied
+## Git Access — Read-Only
 
-**Claude Code has zero git access in this repo, as part of a companywide
-policy.** Claude Code must not run `git commit`, `git push`, `git tag`, or any
-other git command — read-only or mutating — here. This supersedes the prior
+**Claude Code has read-only git access in this repo, as part of a companywide
+policy.** Claude Code must not run `git commit`, `git push`, `git tag`, or any other git command that changes the repository, its refs, its configuration, or a remote — here. This supersedes the prior
 commit/push/tag grant described in this repo's `AGENTS.md`. OpenAI Codex now
 executes all git operations for this repo; see `AGENTS.md` and `CODEX.md`.
 
-When work is ready, Claude Code stops short of any git command and hands off to
+When work is ready, Claude Code stops short of any mutating git command and hands off to
 Codex (or Bradley Potts) with a summary of files changed and validation
 performed (`npm run check`).
 

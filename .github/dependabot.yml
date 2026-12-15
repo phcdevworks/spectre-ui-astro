@@ -10,23 +10,17 @@ updates:
         patterns:
           - '*'
     open-pull-requests-limit: 1
-
-  - package-ecosystem: npm
-    directory: '/examples'
-    schedule:
-      interval: weekly
-    groups:
-      npm-dependencies:
-        patterns:
-          - '*'
-    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: eslint
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
       interval: weekly
     groups:
-      github-actions-dependencies:
+      github-actions:
         patterns:
           - '*'
     open-pull-requests-limit: 1

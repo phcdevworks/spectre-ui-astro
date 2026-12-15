@@ -3,7 +3,7 @@ import type { GridRecipeOptions } from "@phcdevworks/spectre-ui";
 import { getGridClasses } from "@phcdevworks/spectre-ui";
 import { omitUndefined } from "./sp-recipe-options.shared";
 
-type SpGridElement = "div" | "section" | "ul" | "ol";
+type SpGridElement = "div" | "section" | "article" | "aside" | "ul" | "ol" | "nav";
 
 interface SpGridProps extends GridRecipeOptions {
   as?: SpGridElement;

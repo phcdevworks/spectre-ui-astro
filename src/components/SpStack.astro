@@ -3,7 +3,7 @@ import type { StackRecipeOptions } from "@phcdevworks/spectre-ui";
 import { getStackClasses } from "@phcdevworks/spectre-ui";
 import { omitUndefined } from "./sp-recipe-options.shared";
 
-type SpStackElement = "div" | "section" | "ul" | "ol" | "nav";
+type SpStackElement = "div" | "section" | "article" | "aside" | "ul" | "ol" | "nav";
 
 interface SpStackProps extends StackRecipeOptions {
   as?: SpStackElement;

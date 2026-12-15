@@ -1,0 +1,226 @@
+---
+import {
+  SpAvatar,
+  SpCard,
+  SpCheckbox,
+  SpDay,
+  SpDivider,
+  SpFieldset,
+  SpFooter,
+  SpFooterChip,
+  SpGrid,
+  SpHeading,
+  SpIcon,
+  SpLabel,
+  SpLead,
+  SpLink,
+  SpNav,
+  SpNavItem,
+  SpNavLinks,
+  SpPattern,
+  SpRadio,
+  SpSection,
+  SpSelect,
+  SpShimmerText,
+  SpSidebar,
+  SpSidebarLink,
+  SpSidebarToggle,
+  SpSpinner,
+  SpStack,
+  SpTag,
+  SpText,
+  SpTextarea,
+  SpThemeSwitch,
+  getLayoutClasses,
+} from "@phcdevworks/spectre-ui-astro";
+import { Bell, Check, Heart, Moon, Settings, Star, Sun } from "@phcdevworks/spectre-ui/icons";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Components — Spectre UI Astro">
+  <SpStack gap="lg">
+    <SpStack gap="sm">
+      <SpHeading level="h1">More components</SpHeading>
+      <SpLead>
+        Avatars, tags, spinners, icons, links, form controls, navigation,
+        sidebar, patterns, and the theme switch.
+      </SpLead>
+    </SpStack>
+
+    <SpSection spacing="sm" gap="sm" aria-label="Theme">
+      <SpHeading level="h2">Theme switch</SpHeading>
+      <SpText>
+        <code>SpThemeScript</code> runs in this layout's head; the switch toggles
+        light and dark mode and remembers the choice.
+      </SpText>
+      <SpThemeSwitch tone="action" label="Toggle color theme">
+        <SpIcon slot="light" icon={Sun} size="md" />
+        <SpIcon slot="dark" icon={Moon} size="md" />
+      </SpThemeSwitch>
+    </SpSection>
+
+    <SpSection spacing="sm" gap="sm" aria-label="Avatars, tags, and spinners">
+      <SpHeading level="h2">Avatars, tags, and spinners</SpHeading>
+      <SpGrid columns={3} gap="md">
+        <SpCard variant="flat">
+          <SpStack direction="horizontal" gap="sm">
+            <SpAvatar size="lg" placeholder aria-label="Jane Doe">JD</SpAvatar>
+            <SpAvatar shape="square" size="sm" placeholder>AB</SpAvatar>
+            <SpAvatar as="a" href="#" interactive placeholder aria-label="View profile">
+              PR
+            </SpAvatar>
+          </SpStack>
+        </SpCard>
+        <SpCard variant="flat">
+          <SpStack direction="horizontal" gap="xs">
+            <SpTag>Default</SpTag>
+            <SpTag variant="primary" size="sm">New</SpTag>
+            <SpTag variant="success" selected>Active</SpTag>
+            <SpTag variant="info" dismissible>Removable</SpTag>
+            <SpTag as="a" href="#" variant="neutral" interactive>Docs</SpTag>
+            <SpTag as="button" variant="primary" disabled>Unavailable</SpTag>
+          </SpStack>
+        </SpCard>
+        <SpCard variant="flat">
+          <SpStack direction="horizontal" gap="md">
+            <SpSpinner />
+            <SpSpinner variant="primary" size="lg" />
+            <SpSpinner loading aria-label="Saving changes" />
+          </SpStack>
+        </SpCard>
+      </SpGrid>
+    </SpSection>
+
+    <SpSection spacing="sm" gap="sm" aria-label="Icons and links">
+      <SpHeading level="h2">Icons and links</SpHeading>
+      <SpStack direction="horizontal" gap="md">
+        <SpIcon icon={Check} size="sm" label="Done" />
+        <SpIcon icon={Star} size="md" />
+        <SpIcon icon={Heart} size="lg" />
+        <SpIcon icon={Bell} size="md" />
+        <SpIcon icon={Settings} size="md" label="Settings" />
+      </SpStack>
+      <SpStack direction="horizontal" gap="md">
+        <SpLink href="#">Read the docs</SpLink>
+        <SpLink href="#" decoration="thick" current>Current page</SpLink>
+      </SpStack>
+      <SpDivider />
+      <SpShimmerText as="p" size="4xl">Shimmer text</SpShimmerText>
+    </SpSection>
+
+    <SpSection spacing="sm" gap="sm" aria-label="Form controls">
+      <SpHeading level="h2">Form controls</SpHeading>
+      <SpGrid columns={2} gap="md">
+        <SpFieldset legend="Preferences">
+          <SpStack gap="sm">
+            <SpStack direction="horizontal" gap="xs">
+              <SpCheckbox id="components-terms" name="terms" />
+              <SpLabel htmlFor="components-terms">I agree to the terms</SpLabel>
+            </SpStack>
+            <SpStack direction="horizontal" gap="xs">
+              <SpCheckbox id="components-news" name="news" checked />
+              <SpLabel htmlFor="components-news">Send me the newsletter</SpLabel>
+            </SpStack>
+            <SpStack direction="horizontal" gap="xs">
+              <SpRadio id="components-plan-pro" name="plan" value="pro" checked />
+              <SpLabel htmlFor="components-plan-pro">Pro</SpLabel>
+            </SpStack>
+            <SpStack direction="horizontal" gap="xs">
+              <SpRadio id="components-plan-free" name="plan" value="free" />
+              <SpLabel htmlFor="components-plan-free">Free</SpLabel>
+            </SpStack>
+          </SpStack>
+        </SpFieldset>
+        <SpFieldset legend="Profile">
+          <SpStack gap="sm">
+            <SpLabel htmlFor="components-country">Country</SpLabel>
+            <SpSelect id="components-country" name="country">
+              <option value="us">United States</option>
+              <option value="ca">Canada</option>
+            </SpSelect>
+            <SpLabel htmlFor="components-bio">Bio</SpLabel>
+            <SpTextarea
+              id="components-bio"
+              name="bio"
+              rows={4}
+              placeholder="Tell us about yourself"
+            />
+          </SpStack>
+        </SpFieldset>
+      </SpGrid>
+      <SpFieldset disabled legend="Read-only section">
+        <SpStack direction="horizontal" gap="xs">
+          <SpCheckbox id="components-locked" disabled />
+          <SpLabel htmlFor="components-locked">Locked option</SpLabel>
+        </SpStack>
+      </SpFieldset>
+    </SpSection>
+
+    <SpSection spacing="sm" gap="sm" aria-label="Calendar days">
+      <SpHeading level="h2">Calendar days</SpHeading>
+      <SpStack direction="horizontal" gap="xs">
+        <SpDay date="2026-09-14" outsideMonth>14</SpDay>
+        <SpDay date="2026-09-15">15</SpDay>
+        <SpDay date="2026-09-16" today>16</SpDay>
+        <SpDay date="2026-09-17" selected>17</SpDay>
+        <SpDay date="2026-09-18" disabled>18</SpDay>
+      </SpStack>
+    </SpSection>
+
+    <SpSection spacing="sm" gap="sm" aria-label="Navigation">
+      <SpHeading level="h2">Navigation</SpHeading>
+      <SpNav bordered aria-label="Example">
+        <SpSidebarToggle for="components-sidebar" />
+        <SpNavLinks>
+          <SpNavItem href="#" active>Home</SpNavItem>
+          <SpNavItem href="#">Docs</SpNavItem>
+          <SpNavItem dropdown label="Products">
+            <a href="#">Product A</a>
+            <a href="#">Product B</a>
+          </SpNavItem>
+        </SpNavLinks>
+      </SpNav>
+      <SpGrid columns={3} gap="md">
+        <SpSidebar id="components-sidebar" hideToggle bordered aria-label="Docs">
+          <SpStack gap="xs">
+            <SpSidebarLink href="#" active>Overview</SpSidebarLink>
+            <SpSidebarLink href="#">Guides</SpSidebarLink>
+            <SpSidebarLink href="#" level="child">Theming</SpSidebarLink>
+          </SpStack>
+        </SpSidebar>
+        <SpStack as="article" gap="sm">
+          <SpHeading level="h3">Semantic layout wrappers</SpHeading>
+          <SpText>
+            <code>SpStack</code> renders this <code>&lt;article&gt;</code> and
+            <code>SpGrid</code> the <code>&lt;aside&gt;</code> beside it.
+          </SpText>
+        </SpStack>
+        <SpGrid as="aside" columns={1} gap="sm" aria-label="Related">
+          <SpText>Related: Theming</SpText>
+          <SpText>Related: Layout</SpText>
+        </SpGrid>
+      </SpGrid>
+    </SpSection>
+
+    <SpSection spacing="sm" gap="sm" aria-label="Pattern">
+      <SpHeading level="h2">Pattern</SpHeading>
+      <SpCard variant="flat" class={getLayoutClasses({ position: "relative" })}>
+        <SpPattern
+          pattern="dots"
+          fade="bottomRight"
+          shimmer
+          variant="actionRail"
+          class={getLayoutClasses({ position: "absolute", inset: "all" })}
+        />
+        <SpText>Decorative dot pattern behind card content.</SpText>
+      </SpCard>
+    </SpSection>
+
+    <SpFooter>
+      <SpStack direction="horizontal" gap="sm">
+        <SpText>Spectre UI Astro</SpText>
+        <SpFooterChip>Beta</SpFooterChip>
+      </SpStack>
+    </SpFooter>
+  </SpStack>
+</BaseLayout>

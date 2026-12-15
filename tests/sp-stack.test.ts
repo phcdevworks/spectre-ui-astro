@@ -44,6 +44,12 @@ describe("SpStack rendering", () => {
     expect(html).toContain("<ul");
   });
 
+  it.each(["article", "aside"] as const)("renders as <%s>", async (as) => {
+    const html = await container.renderToString(SpStack, { props: { as } });
+
+    expect(html).toContain(`<${as} class="${getStackClasses({ direction: "vertical" })}"`);
+  });
+
   it("merges a custom class with the upstream classes", async () => {
     const html = await container.renderToString(SpStack, {
       props: { class: "custom-class" },

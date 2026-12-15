@@ -86,6 +86,12 @@ describe("SpGrid rendering", () => {
     expect(html).toContain("<ul");
   });
 
+  it.each(["article", "aside", "nav"] as const)("renders as <%s>", async (as) => {
+    const html = await container.renderToString(SpGrid, { props: { as } });
+
+    expect(html).toContain(`<${as} class="${getGridClasses()}"`);
+  });
+
   it("merges a custom class with the upstream classes", async () => {
     const html = await container.renderToString(SpGrid, {
       props: { class: "custom-class" },

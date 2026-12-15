@@ -157,6 +157,8 @@
       "description": "Layer 2 styling contract.",
       "exports": [
         ".",
+        "./icons",
+        "./icons/*",
         "./patterns",
         "./index.css",
         "./base.css",

@@ -14,8 +14,11 @@
   "dependencies": {
     "@phcdevworks/spectre-ui": "^5.12.0",
     "@phcdevworks/spectre-ui-astro": "file:..",
-    "astro": "^7.2.3",
-    "typescript": "^7.0.2"
+    "astro": "^7.5.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   },
   "allowScripts": {
     "esbuild@0.28.1": true,

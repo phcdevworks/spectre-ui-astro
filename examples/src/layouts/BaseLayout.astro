@@ -1,6 +1,6 @@
 ---
 import "@phcdevworks/spectre-ui/index.css";
-import { getButtonClasses } from "@phcdevworks/spectre-ui-astro";
+import { SpThemeScript, getButtonClasses } from "@phcdevworks/spectre-ui-astro";
 
 interface Props {
   title?: string;
@@ -16,6 +16,7 @@ const navLinks = [
   { href: "/primitives", label: "Primitives" },
   { href: "/phase4", label: "Phase 4" },
   { href: "/inventory", label: "Inventory" },
+  { href: "/components", label: "Components" },
   { href: "/parity", label: "Recipe parity" },
 ];
 
@@ -27,6 +28,7 @@ const navLinkClasses = getButtonClasses({ variant: "ghost", size: "sm" });
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <SpThemeScript />
     <style>
       .nav-container {
         padding-bottom: var(--sp-layout-section-gap-sm);

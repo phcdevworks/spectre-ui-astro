@@ -35,7 +35,7 @@ hand-rolling markup or styling against the recipes directly.
 | Claude Code | [CLAUDE.md](CLAUDE.md)       |
 | Codex       | [CODEX.md](CODEX.md)         |
 | Copilot     | [COPILOT.md](COPILOT.md)     |
-| Jules       | [JULES.md](JULES.md)         |
+| Antigravity       | [ANTIGRAVITY.md](ANTIGRAVITY.md)         |
 | Grok        | [GROK.md](GROK.md)           |
 | Roadmap     | [ROADMAP.md](ROADMAP.md)     |
 | Todo        | [TODO.md](TODO.md)           |
@@ -431,16 +431,16 @@ The default slot renders any child content.
 
 ### SpStack
 
-| Prop         | Type                                          | Default      | Description                                       |
-| ------------ | --------------------------------------------- | ------------ | ------------------------------------------------- |
-| `direction`  | `StackDirection`                              | `"vertical"` | `"vertical"` \| `"horizontal"`                    |
-| `basis`      | `StackBasis`                                  | —            | `"sidebar"` gives the stack a fixed sidebar width |
-| `align`      | `StackAlign`                                  | `"center"`   | `"center"` \| `"stretch"` cross-axis alignment    |
-| `gap`        | `StackGap`                                    | `"md"`       | `"xxs"` \| `"xs"` \| `"sm"` \| `"md"` \| `"lg"`     |
-| `as`         | `"div" \| "section" \| "ul" \| "ol" \| "nav"` | `"div"`      | Rendered element                                  |
-| `id`         | `string`                                      | —            | Element id                                        |
-| `aria-label` | `string`                                      | —            | Accessible label                                  |
-| `class`      | `string`                                      | —            | Additional CSS classes                            |
+| Prop         | Type                                                                  | Default      | Description                                       |
+| ------------ | --------------------------------------------------------------------- | ------------ | ------------------------------------------------- |
+| `direction`  | `StackDirection`                                                      | `"vertical"` | `"vertical"` \| `"horizontal"`                    |
+| `basis`      | `StackBasis`                                                          | —            | `"sidebar"` gives the stack a fixed sidebar width |
+| `align`      | `StackAlign`                                                          | `"center"`   | `"center"` \| `"stretch"` cross-axis alignment    |
+| `gap`        | `StackGap`                                                            | `"md"`       | `"xxs"` \| `"xs"` \| `"sm"` \| `"md"` \| `"lg"`   |
+| `as`         | `"div" \| "section" \| "article" \| "aside" \| "ul" \| "ol" \| "nav"` | `"div"`      | Rendered element                                  |
+| `id`         | `string`                                                              | —            | Element id                                        |
+| `aria-label` | `string`                                                              | —            | Accessible label                                  |
+| `class`      | `string`                                                              | —            | Additional CSS classes                            |
 
 ```astro
 <SpStack>
@@ -680,26 +680,26 @@ shells remain interactive.
 
 ### SpGrid
 
-| Prop               | Type                                  | Default | Description                                                                                                                                                                |
-| ------------------ | ------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `columns`          | `GridColumns`                         | `1`     | `1` \| `2` \| `3` \| `4` \| `6` \| `12`                                                                                                                                    |
-| `gap`              | `GridGap`                             | `"md"`  | `"sm"` \| `"md"` \| `"lg"`                                                                                                                                                 |
-| `columnGap`        | `GridGap`                             | —       | Column-axis gap override                                                                                                                                                   |
-| `rowGap`           | `GridGap`                             | —       | Row-axis gap override                                                                                                                                                      |
-| `span`             | `GridSpan \| GridSpanOptions`         | —       | Column span for a grid item: a single value or `{ base?, md?, lg? }` per breakpoint                                                                                        |
-| `offset`           | `GridOffset \| GridOffsetOptions`     | —       | Column offset for a grid item: `0`-`11` or `{ base?, md?, lg? }`                                                                                                           |
-| `colStart`         | `GridColStart \| GridColStartOptions` | —       | Explicit starting column line for a grid item: `1`-`12` or `{ base?, md?, lg? }`                                                                                           |
-| `rowSpan`          | `GridSpan \| GridSpanOptions`         | —       | Row span for a grid item, same shape as `span`                                                                                                                             |
-| `rowOffset`        | `GridOffset \| GridOffsetOptions`     | —       | Row offset for a grid item, same shape as `offset`                                                                                                                         |
-| `order`            | `GridOrder \| GridOrderOptions`       | —       | Visual order for a grid item: `"first"` \| `"last"` \| `"none"` \| `1`-`12`, or per breakpoint                                                                             |
-| `align`            | `GridAlign`                           | —       | `"start"` \| `"center"` \| `"end"` \| `"baseline"` \| `"stretch"` cross-axis cell alignment                                                                                |
-| `leadingTracks`    | `GridLeadingTracksOptions`            | —       | `{ weight }` — proportional leading-track sizing without hand-rolled `grid-template-columns`                                                                               |
-| `fixedTracks`      | `GridFixedTracksOptions`              | —       | `{ count }` — fixed track count for custom track layouts                                                                                                                   |
-| `explicitTemplate` | `GridExplicitTemplateOptions`         | —       | `{ template, weight? }` — named asymmetric column template (`"edge-fluid-edge"` \| `"label-fluid-fluid"`); mutually exclusive with `columns`/`leadingTracks`/`fixedTracks` |
-| `as`               | `"div" \| "section" \| "ul" \| "ol"`  | `"div"` | Rendered element                                                                                                                                                           |
-| `id`               | `string`                              | —       | Element id                                                                                                                                                                 |
-| `aria-label`       | `string`                              | —       | Accessible label                                                                                                                                                           |
-| `class`            | `string`                              | —       | Additional CSS classes                                                                                                                                                     |
+| Prop               | Type                                                                  | Default | Description                                                                                                                                                                |
+| ------------------ | --------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `columns`          | `GridColumns`                                                         | `1`     | `1` \| `2` \| `3` \| `4` \| `6` \| `12`                                                                                                                                    |
+| `gap`              | `GridGap`                                                             | `"md"`  | `"sm"` \| `"md"` \| `"lg"`                                                                                                                                                 |
+| `columnGap`        | `GridGap`                                                             | —       | Column-axis gap override                                                                                                                                                   |
+| `rowGap`           | `GridGap`                                                             | —       | Row-axis gap override                                                                                                                                                      |
+| `span`             | `GridSpan \| GridSpanOptions`                                         | —       | Column span for a grid item: a single value or `{ base?, md?, lg? }` per breakpoint                                                                                        |
+| `offset`           | `GridOffset \| GridOffsetOptions`                                     | —       | Column offset for a grid item: `0`-`11` or `{ base?, md?, lg? }`                                                                                                           |
+| `colStart`         | `GridColStart \| GridColStartOptions`                                 | —       | Explicit starting column line for a grid item: `1`-`12` or `{ base?, md?, lg? }`                                                                                           |
+| `rowSpan`          | `GridSpan \| GridSpanOptions`                                         | —       | Row span for a grid item, same shape as `span`                                                                                                                             |
+| `rowOffset`        | `GridOffset \| GridOffsetOptions`                                     | —       | Row offset for a grid item, same shape as `offset`                                                                                                                         |
+| `order`            | `GridOrder \| GridOrderOptions`                                       | —       | Visual order for a grid item: `"first"` \| `"last"` \| `"none"` \| `1`-`12`, or per breakpoint                                                                             |
+| `align`            | `GridAlign`                                                           | —       | `"start"` \| `"center"` \| `"end"` \| `"baseline"` \| `"stretch"` cross-axis cell alignment                                                                                |
+| `leadingTracks`    | `GridLeadingTracksOptions`                                            | —       | `{ weight }` — proportional leading-track sizing without hand-rolled `grid-template-columns`                                                                               |
+| `fixedTracks`      | `GridFixedTracksOptions`                                              | —       | `{ count }` — fixed track count for custom track layouts                                                                                                                   |
+| `explicitTemplate` | `GridExplicitTemplateOptions`                                         | —       | `{ template, weight? }` — named asymmetric column template (`"edge-fluid-edge"` \| `"label-fluid-fluid"`); mutually exclusive with `columns`/`leadingTracks`/`fixedTracks` |
+| `as`               | `"div" \| "section" \| "article" \| "aside" \| "ul" \| "ol" \| "nav"` | `"div"` | Rendered element                                                                                                                                                           |
+| `id`               | `string`                                                              | —       | Element id                                                                                                                                                                 |
+| `aria-label`       | `string`                                                              | —       | Accessible label                                                                                                                                                           |
+| `class`            | `string`                                                              | —       | Additional CSS classes                                                                                                                                                     |
 
 ```astro
 <SpGrid columns={3} gap="lg">
@@ -2832,13 +2832,13 @@ This runs: lint → build → typecheck → tests. All steps must pass.
 
 ## AI And Automation Boundaries
 
-Claude Code (`claude-sonnet-4-6`) is the primary development agent for this
+Claude Code is the primary development agent for this
 repository. Codex handles releases, including cutting tagged releases and GitHub
-Releases, and production stabilization. Jules handles small automated fixes and
+Releases, and production stabilization. Antigravity handles small automated fixes and
 micro-updates. GitHub Copilot provides development support.
 
-Codex, Copilot, and Jules have commit, push, and tag authority in this
-repository. Claude Code has no git access and hands validated work to Codex or
+Codex, Copilot, and Antigravity have commit, push, and tag authority in this
+repository. Claude Code has read-only git access and hands validated work to Codex or
 the human maintainer. Publishing to npm remains the human maintainer's sole
 authority. See [AGENTS.md](AGENTS.md) for the full commit policy and
 release-authority grant.

@@ -14,7 +14,7 @@ Codex has commit, push, and tag authority for its own scope of work —
 validate changes, then stage, commit, and push.
 
 Codex is also responsible for executing git operations on Claude Code's
-behalf in this repo, now that Claude Code has zero git access: when Claude
+behalf in this repo, now that Claude Code has read-only git access: when Claude
 Code hands off validated work, Codex — not Claude Code — stages, commits,
 tags, and pushes it, in addition to Codex's own documentation and hygiene
 commits.
@@ -85,7 +85,7 @@ Audit sequence:
 2. `README.md` for consumer-facing installation, usage, component APIs, and
    package overview.
 3. `CONTRIBUTING.md` for human contributor workflow.
-4. `CLAUDE.md`, `CODEX.md`, `JULES.md`, `GROK.md`, and `COPILOT.md` for role-specific
+4. `CLAUDE.md`, `CODEX.md`, `ANTIGRAVITY.md`, `GROK.md`, and `COPILOT.md` for role-specific
    instructions only (roster and authority table live in `AGENTS.md`).
 5. `ROADMAP.md` and `TODO.md` for strategy and phased execution.
 6. `CHANGELOG.md` for public change classification.
@@ -137,8 +137,8 @@ Use this checklist before cutting every release (tag + GitHub Release).
    a short release. The GitHub Release title must match the changelog
    release title exactly.
 6. `npm publish` is **not** run by Codex — that stays with Bradley Potts, who
-   runs the manual `Publish to npm` workflow from the Actions tab once the tag
-   is pushed.
+   runs the manual `Publish to npm` workflow (`.github/workflows/publish.yml`)
+   from the Actions tab once the tag is pushed.
 7. Handoff summary prepared for Bradley Potts, including the npm publish
    step still pending his action.
 

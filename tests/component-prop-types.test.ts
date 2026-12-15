@@ -66,9 +66,18 @@ describe('component prop types for consumers', { timeout: 30_000 }, () => {
 
   it('accepts valid recipe props and rejects invalid ones', () => {
     const source = `
-import { SpStack, SpButton, SpContainer, SpListGroup, SpSurface, SpText } from '@phcdevworks/spectre-ui-astro'
+import { SpStack, SpGrid, SpButton, SpContainer, SpListGroup, SpSurface, SpText } from '@phcdevworks/spectre-ui-astro'
 SpStack({ gap: 'md', 'data-x': '1' })
 SpStack({ gap: 'xxs' })
+SpStack({ as: 'article' })
+SpStack({ as: 'aside' })
+SpGrid({ as: 'article' })
+SpGrid({ as: 'aside' })
+SpGrid({ as: 'nav' })
+// @ts-expect-error SpStack does not render as main
+SpStack({ as: 'main' })
+// @ts-expect-error SpGrid does not render as main
+SpGrid({ as: 'main' })
 SpContainer({ maxWidth: 'prose', align: 'start', class: 'x' })
 SpListGroup({ inset: 'none' })
 SpSurface({ gradient: 'action' })

@@ -6,6 +6,56 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+Contract change type: additive
+
+### Added
+
+- `SpStack` and `SpGrid` accept `as="article"` and `as="aside"`, and `SpGrid`
+  also accepts `as="nav"`, matching `SpStack`. A layout wrapper can now be the
+  semantic landmark itself instead of needing an extra native element; the
+  4.17.0 typed props had made `astro check` reject these in consumer sites
+  (downstream request).
+- The `examples/` app demonstrates every component. Of the 21 that had no
+  example, a new Components page covers 20 (Avatar, Checkbox, Day, Divider, Fieldset,
+  FooterChip, Icon, Link, NavItem, NavLinks, Pattern, Radio, Select,
+  ShimmerText, Sidebar, SidebarToggle, Spinner, Tag, Textarea, ThemeSwitch),
+  and the shared layout runs the last, `SpThemeScript`, in its head.
+
+### Security
+
+- Overrides `css-what` to `^8.1.0` in the package and in `examples/`, clearing
+  four moderate advisories (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942,
+  GHSA-9j36-46c5-8qff) that reach both through `astro` → `svgo` →
+  `css-select`. Dev and example dependencies only; the published package is
+  unaffected.
+
+### Changed
+
+- `eslint.config.ts` uses ESLint's `defineConfig` instead of the deprecated
+  `tseslint.config`; the same rules apply.
+- Removed unused `getButtonClasses` imports from three example pages.
+
+- Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
+  HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
+  `.claude/settings.json`, Dependabot config, and issue templates; every agent
+  guide carries the required sections; guides name Claude Code without a model
+  ID. Retired issue templates `docs_request.md`; their standard replacements
+  cover them.
+- Google Antigravity replaces Google Jules as the bounded automated-maintenance
+  agent (Bradley Potts, 2026-12-15), with the same scope and commit authority:
+  `JULES.md` is now `ANTIGRAVITY.md`, and every agent guide names Antigravity.
+- The `Publish to npm` workflow now matches the companywide copy (a
+  15-minute timeout).
+- The `examples/` app now depends on `astro ^7.5.1`, matching the package, and
+  on TypeScript 6 (`npm:@typescript/typescript6`) like the package root, so
+  `astro check` runs there again instead of refusing TypeScript 7.
+- `spectre.manifest.json` now lists the `./icons` and `./icons/*` exports of
+  `@phcdevworks/spectre-ui`, which `SpIcon` consumes.
+- Claude Code now has read-only git access here, as companywide (Bradley
+  Potts, 2026-12-12): it may read status, diffs, and history, and every
+  mutating git command stays denied in the agent guides and
+  `.claude/settings.json`. Codex still executes all commits and pushes.
+
 ## [4.17.0] - 2026-12-11
 
 **Release Title:** Typed Components and Surface Parity
