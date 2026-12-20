@@ -314,8 +314,9 @@ logic here.
 
 ## Roadmap Priorities
 
-Phases 1 through 28 are released (current version `4.17.0`; see `package.json`
+Phases 1 through 30 are released (current version `4.18.0`; see `package.json`
 and `CHANGELOG.md`). Phase 28 delivered full `spectre-ui@5.12.0` parity and
-type-checked component props for package consumers. New family or contract work
+type-checked component props for package consumers. Phases 29 (close-out) and 30
+delivered full `spectre-ui@5.13.0` parity. New family or contract work
 opens only after its upstream recipe or typed contract is published. Check
 `ROADMAP.md` and `TODO.md` for exact scope before starting work.

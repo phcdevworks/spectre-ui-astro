@@ -16,7 +16,7 @@ hand-rolling markup or styling against the recipes directly.
 | Project team           | `project-design`                |
 | Repository role        | Spectre L3b Astro adapter       |
 | Package/artifact       | `@phcdevworks/spectre-ui-astro` |
-| Current version/status | 4.17.0                          |
+| Current version/status | 4.18.0                          |
 
 ## Standard Workflow
 
@@ -316,6 +316,7 @@ closed by default with no layout shift on hydration.
 | `iconOnly`   | `boolean`                                    | —          | Removes text padding for icon-only buttons                                                                                                                   |
 | `pill`       | `boolean`                                    | —          | Fully rounded corners                                                                                                                                        |
 | `compact`    | `boolean`                                    | —          | Shrinks the visible box below the min touch target; an invisible `::after` preserves the accessible hit area                                                 |
+| `flat`       | `boolean`                                    | —          | Drops the resting shadow of a `primary` or `cta` button and keeps its focus ring                                                                             |
 | `hovered`    | `boolean`                                    | —          | Force-applies hover styling                                                                                                                                  |
 | `focused`    | `boolean`                                    | —          | Force-applies focus styling                                                                                                                                  |
 | `active`     | `boolean`                                    | —          | Force-applies active styling                                                                                                                                 |
@@ -328,6 +329,7 @@ closed by default with no layout shift on hydration.
 <SpButton variant="ghost" as="a" href="/docs">Read docs</SpButton>
 <SpButton variant="primary" type="submit">Save</SpButton>
 <SpButton variant="primary" loading>Saving…</SpButton>
+<SpButton variant="cta" flat>Start free</SpButton>
 <SpButton variant="secondary" as="a" href="/item" disabled>Unavailable</SpButton>
 ```
 
@@ -482,21 +484,28 @@ The default slot renders any child content.
 
 ### SpSection
 
-| Prop         | Type                                                   | Default     | Description                                                            |
-| ------------ | ------------------------------------------------------ | ----------- | ---------------------------------------------------------------------- |
-| `spacing`    | `SectionSpacing`                                       | —           | Block padding step: `"sm"` `"md"` `"lg"`; omission keeps the default   |
-| `gap`        | `SectionGap`                                           | —           | Stacks direct children with the section gap step: `"sm"` `"md"` `"lg"` |
-| `hero`       | `"sm" \| "md" \| "lg"`                                 | —           | Asymmetric hero padding (more above than below); replaces `spacing`    |
-| `attached`   | `boolean`                                              | —           | Drops the top padding of a band that belongs to the section above      |
-| `as`         | `"section" \| "div" \| "article" \| "aside" \| "main"` | `"section"` | Rendered element                                                       |
-| `id`         | `string`                                               | —           | Element id                                                             |
-| `aria-label` | `string`                                               | —           | Accessible label                                                       |
-| `class`      | `string`                                               | —           | Additional CSS classes                                                 |
+| Prop         | Type                                                   | Default     | Description                                                                                   |
+| ------------ | ------------------------------------------------------ | ----------- | --------------------------------------------------------------------------------------------- |
+| `spacing`    | `SectionSpacing`                                       | —           | Block padding step: `"sm"` `"md"` `"lg"`; omission keeps the default                          |
+| `gap`        | `SectionGap`                                           | —           | Stacks direct children with the section gap step: `"sm"` `"md"` `"lg"`                        |
+| `hero`       | `"sm" \| "md" \| "lg"`                                 | —           | Asymmetric hero padding (more above than below); replaces `spacing`                           |
+| `attached`   | `boolean`                                              | —           | Drops the top padding of a band that belongs to the section above                             |
+| `background` | `SectionBackground`                                    | —           | `"wash"` paints a soft action-tinted glow behind the band; `"plain"` (default) paints nothing |
+| `as`         | `"section" \| "div" \| "article" \| "aside" \| "main"` | `"section"` | Rendered element                                                                              |
+| `id`         | `string`                                               | —           | Element id                                                                                    |
+| `aria-label` | `string`                                               | —           | Accessible label                                                                              |
+| `class`      | `string`                                               | —           | Additional CSS classes                                                                        |
 
 ```astro
 <SpSection aria-label="Features">
   <SpContainer>
     <h2>Features</h2>
+  </SpContainer>
+</SpSection>
+
+<SpSection hero="lg" background="wash" aria-label="Introduction">
+  <SpContainer>
+    <h1>Build with Spectre</h1>
   </SpContainer>
 </SpSection>
 ```
@@ -1068,19 +1077,19 @@ is an unrelated, additive edge decoration.
 
 ### SpIconBox
 
-| Prop          | Type                                                | Default  | Description                                                     |
-| ------------- | --------------------------------------------------- | -------- | --------------------------------------------------------------- |
-| `variant`     | `IconBoxVariant`                                    | —        | Color: `"primary"` `"success"` `"warning"` `"danger"` `"info"`  |
-| `size`        | `IconBoxSize`                                       | —        | Size: `"sm"` `"md"` `"lg"`                                      |
-| `iconSize`    | `IconBoxIconSize`                                   | —        | Glyph size `"xs"`–`"3xl"`; omitted follows the box's font size  |
-| `as`          | `"span" \| "div" \| "i" \| "a" \| "button" \| "li"` | `"span"` | Rendered element                                                |
-| `pill`        | `boolean`                                           | —        | Fully rounded corners                                           |
-| `interactive` | `boolean`                                           | —        | Adds hover/focus styles                                         |
-| `disabled`    | `boolean`                                           | —        | Disables the icon box                                           |
-| `loading`     | `boolean`                                           | —        | Loading state                                                   |
-| `href`        | `string`                                            | —        | URL when `as="a"`                                               |
-| `aria-label`  | `string`                                            | —        | Accessible label (use when the icon conveys standalone meaning) |
-| `class`       | `string`                                            | —        | Additional CSS classes                                          |
+| Prop          | Type                                                | Default  | Description                                                              |
+| ------------- | --------------------------------------------------- | -------- | ------------------------------------------------------------------------ |
+| `variant`     | `IconBoxVariant`                                    | —        | Color: `"primary"` `"brand"` `"success"` `"warning"` `"danger"` `"info"` |
+| `size`        | `IconBoxSize`                                       | —        | Size: `"sm"` `"md"` `"lg"`                                               |
+| `iconSize`    | `IconBoxIconSize`                                   | —        | Glyph size `"xs"`–`"3xl"`; omitted follows the box's font size           |
+| `as`          | `"span" \| "div" \| "i" \| "a" \| "button" \| "li"` | `"span"` | Rendered element                                                         |
+| `pill`        | `boolean`                                           | —        | Fully rounded corners                                                    |
+| `interactive` | `boolean`                                           | —        | Adds hover/focus styles                                                  |
+| `disabled`    | `boolean`                                           | —        | Disables the icon box                                                    |
+| `loading`     | `boolean`                                           | —        | Loading state                                                            |
+| `href`        | `string`                                            | —        | URL when `as="a"`                                                        |
+| `aria-label`  | `string`                                            | —        | Accessible label (use when the icon conveys standalone meaning)          |
+| `class`       | `string`                                            | —        | Additional CSS classes                                                   |
 
 ```astro
 <!-- Decorative icon — mark the icon aria-hidden -->
@@ -1867,13 +1876,14 @@ dropdown menu or footer use `SpDropdownDivider` or `SpFooterDivider`.
 
 `SpSurface` paints a `--sp-surface-*` background role from `getSurfaceClasses`:
 `page`, `card`, `subtle`, `overlay`, `input`, `inverse`, or `hero`. `hover`,
-`selected`, and `active` add the matching interaction states. `gradient="action"`
-paints the action surface gradient over the solid `surface` fallback; pair it
-with `SpText variant="onGradientAction"`, which holds 4.5:1 across the gradient
-in every action family and colour mode. Use `as` for `div`
-(default), `section`, `article`, `aside`, `header`, `footer`, or `li`. Spacing,
-borders, and elevation come from the utility helpers (see
-[Recipe Helpers](#recipe-helpers)).
+`selected`, and `active` add the matching interaction states.
+`gradient="action"` paints the action surface gradient over the solid `surface`
+fallback; pair it with `SpText variant="onGradientAction"`, which holds 4.5:1
+across the gradient in every action family and colour mode. `gradient="wash"`
+paints a soft action-tinted glow that fades to the page surface and carries the
+default and muted on-page text. Use `as` for `div` (default), `section`,
+`article`, `aside`, `header`, `footer`, or `li`. Spacing, borders, and elevation
+come from the utility helpers (see [Recipe Helpers](#recipe-helpers)).
 
 ```astro
 ---
@@ -2479,14 +2489,14 @@ display, external-auth-button, file-input, heading, input-group, list-group,
 logo-cloud, offcanvas, pagination, popover, progress, prose, quote, range,
 section-head, skeleton, stat, stepper, switch, table, and tabs recipe option,
 variant, size, placement, orientation, state, and accent types are also
-re-exported, as are the container padding, section spacing/gap, card padding,
-grid column-start, footer appearance/surface, stepper step tone, responsive grid
-columns, and text weight, leading, font-size, tracking, decoration, and
-underline-offset types, plus `StatUnitTone`, `ProseSize`, `IconBoxIconSize`, and
-`SidebarInteractiveRecipeOptions`. Link, surface, and every utility helper's
-option and scale types are re-exported too. Every public `get*Classes` helper
-from `@phcdevworks/spectre-ui` is re-exported; the upstream parity test fails if
-one is missed.
+re-exported, as are the container padding, section spacing/gap/background, card
+padding, grid column-start, footer appearance/surface, stepper step tone,
+responsive grid columns, and text weight, leading, font-size, tracking,
+decoration, and underline-offset types, plus `StatUnitTone`, `ProseSize`,
+`IconBoxIconSize`, and `SidebarInteractiveRecipeOptions`. Link, surface, and
+every utility helper's option and scale types are re-exported too. Every public
+`get*Classes` helper from `@phcdevworks/spectre-ui` is re-exported; the upstream
+parity test fails if one is missed.
 
 ## Package Exports
 

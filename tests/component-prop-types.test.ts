@@ -66,7 +66,7 @@ describe('component prop types for consumers', { timeout: 30_000 }, () => {
 
   it('accepts valid recipe props and rejects invalid ones', () => {
     const source = `
-import { SpStack, SpGrid, SpButton, SpContainer, SpListGroup, SpSurface, SpText } from '@phcdevworks/spectre-ui-astro'
+import { SpStack, SpGrid, SpButton, SpContainer, SpIconBox, SpListGroup, SpSection, SpSurface, SpText } from '@phcdevworks/spectre-ui-astro'
 SpStack({ gap: 'md', 'data-x': '1' })
 SpStack({ gap: 'xxs' })
 SpStack({ as: 'article' })
@@ -81,11 +81,17 @@ SpGrid({ as: 'main' })
 SpContainer({ maxWidth: 'prose', align: 'start', class: 'x' })
 SpListGroup({ inset: 'none' })
 SpSurface({ gradient: 'action' })
+SpSurface({ gradient: 'wash' })
+SpSection({ background: 'wash' })
+SpButton({ variant: 'cta', flat: true })
+SpIconBox({ variant: 'brand' })
 SpText({ variant: 'onGradientAction' })
 // @ts-expect-error StackGap has no huge
 SpStack({ gap: 'huge' })
 // @ts-expect-error ContainerAlign has no end
 SpContainer({ align: 'end' })
+// @ts-expect-error SectionBackground has no hero
+SpSection({ background: 'hero' })
 // @ts-expect-error unknown button variant
 SpButton({ variant: 'nope' })
 `

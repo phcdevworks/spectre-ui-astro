@@ -309,6 +309,7 @@ export {
   type RatingRecipeOptions,
   type RatingSize,
   getSectionClasses,
+  type SectionBackground,
   type SectionRecipeOptions,
   type SectionGap,
   type SectionSpacing,

@@ -6,6 +6,10 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [4.18.0] - 2026-12-20
+
+**Release Title:** Adapter Close-out and Wash Parity
+
 Contract change type: additive
 
 ### Added
@@ -20,6 +24,14 @@ Contract change type: additive
   FooterChip, Icon, Link, NavItem, NavLinks, Pattern, Radio, Select,
   ShimmerText, Sidebar, SidebarToggle, Spinner, Tag, Textarea, ThemeSwitch),
   and the shared layout runs the last, `SpThemeScript`, in its head.
+- Full `@phcdevworks/spectre-ui` 5.13.0 / `spectre-tokens` 4.20.0 parity:
+  - `SpButton` forwards `flat`, which drops the resting shadow of a `primary`
+    or `cta` button and keeps its focus ring.
+  - `SpSection` forwards `background` (`plain` | `wash`); `wash` paints a soft
+    action-tinted glow behind a hero or section band. The `SectionBackground`
+    type is re-exported.
+  - `SpSurface` accepts `gradient="wash"` and `SpIconBox` accepts
+    `variant="brand"` through the upstream types.
 
 ### Security
 
@@ -31,6 +43,11 @@ Contract change type: additive
 
 ### Changed
 
+- Peer ranges raised to `@phcdevworks/spectre-ui@^5.13.0` and
+  `@phcdevworks/spectre-tokens@^4.20.0`. Consumers also pick up, with no
+  adapter change: darker light-mode form borders and focus rings, readable
+  dark-mode success and error fields, and, in `SpProse`, plain links underlined
+  at rest and plain tables styled like `SpTable`.
 - `eslint.config.ts` uses ESLint's `defineConfig` instead of the deprecated
   `tseslint.config`; the same rules apply.
 - Removed unused `getButtonClasses` imports from three example pages.

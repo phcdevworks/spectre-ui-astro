@@ -15,9 +15,9 @@ file does not restate delivered work.
 
 | Package                         | Current state                                             |
 | ------------------------------- | --------------------------------------------------------- |
-| `@phcdevworks/spectre-tokens`   | v4.19.0 — current adapter peer baseline                   |
-| `@phcdevworks/spectre-ui`       | v5.12.0 — current adapter recipe baseline                 |
-| `@phcdevworks/spectre-ui-astro` | v4.17.0 — full UI 5.12.0 parity                           |
+| `@phcdevworks/spectre-tokens`   | v4.20.0 — current adapter peer baseline                   |
+| `@phcdevworks/spectre-ui`       | v5.13.0 — current adapter recipe baseline                 |
+| `@phcdevworks/spectre-ui-astro` | v4.18.0 — full UI 5.13.0 parity                           |
 
 ---
 
@@ -53,7 +53,8 @@ file does not restate delivered work.
 | 26    | spectre-components 1.26.0 and full `spectre-ui@5.10.0` parity — `SpSwitch` `tone`, `SpNav`/`SpFooter` `linkTone`, `action` values on `SpButton`/`SpCard`/`SpFooter`/`SpText`/`SpLink`; `SwitchTone`/`NavLinkTone`/`FooterLinkTone` re-exports; `SpSectionHead` `description` slot; peers raised to `spectre-ui@^5.10.0` and `spectre-tokens@^4.16.0`                                                                                                                                                                                                    | 4.15.0      |
 | 27    | Full `spectre-ui@5.11.0` parity — `SpPattern` (decorative pattern layer with fade, shimmer, and colour), `SpShimmerText`, `SpText` `pretty`/`breakAnywhere`/`gradient`, `SpProse` `linkTone`; `fade`/`shimmer`/`print` utility families; `SpThemeSwitch` and `SpThemeScript` (downstream request); peers raised to `spectre-ui@^5.11.0` and `spectre-tokens@^4.17.0`                                                                                                                                                                                    | 4.16.0      |
 | 28    | spectre-components 1.28.0 and full `spectre-ui@5.12.0` parity — `SpStack` `xxs`/`xs` gaps, `SpContainer` `align`, `SpListGroup` `inset`, `SpSurface` `gradient` with the `SpText` `onGradientAction` pairing; `code-token` utility family (`getCodeTokenClasses`); peers raised to `spectre-ui@^5.12.0` and `spectre-tokens@^4.19.0`                                                                                                                                                                                                                    | 4.17.0      |
-| 29    | Close-out — `SpStack`/`SpGrid` `article`/`aside` (and `SpGrid` `nav`) elements (downstream request); examples cover every component; repo standard alignment; `css-what` advisory override                                                                                                                                                                                                                                                                                                                                                              | Unreleased  |
+| 29    | Close-out — `SpStack`/`SpGrid` `article`/`aside` (and `SpGrid` `nav`) elements (downstream request); examples cover every component; repo standard alignment; `css-what` advisory override                                                                                                                                                                                                                                                                                                                                                              | 4.18.0      |
+| 30    | Full `spectre-ui@5.13.0` and `spectre-tokens@4.20.0` parity — `SpButton` `flat`, `SpSection` `background`, `SpSurface` `wash` gradient, `SpIconBox` `brand`; peers raised to `spectre-ui@^5.13.0` and `spectre-tokens@^4.20.0`                                                                                                                                                                                                                                                                                                                          | 4.18.0      |
 
 ---
 

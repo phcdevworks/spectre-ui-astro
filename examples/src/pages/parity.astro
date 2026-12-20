@@ -24,6 +24,8 @@ import {
   SpFooterText,
   SpGrid,
   SpHeading,
+  SpIcon,
+  SpIconBox,
   SpInput,
   SpInputGroup,
   SpInputGroupAddon,
@@ -45,6 +47,7 @@ import {
   SpText,
   getSpacingClasses,
 } from "@phcdevworks/spectre-ui-astro";
+import { Rocket } from "@phcdevworks/spectre-ui/icons";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -53,7 +56,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <SpStack gap="sm">
       <SpDisplay level={3} as="h1">Full recipe parity</SpDisplay>
       <SpLead>
-        Wrappers for every Spectre UI family through 5.12.0: typography, form
+        Wrappers for every Spectre UI family through 5.13.0: typography, form
         controls, overlays, progress, calendars, layout, and surfaces.
       </SpLead>
     </SpStack>
@@ -222,6 +225,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </SpStack>
         </SpSurface>
       </SpGrid>
+    </SpSection>
+
+    <SpSection hero="sm" gap="sm" background="wash" aria-label="Wash band">
+      <SpIconBox variant="brand" size="lg" class="sp-self-start">
+        <SpIcon icon={Rocket} />
+      </SpIconBox>
+      <SpHeading level="h2">Wash band</SpHeading>
+      <SpText variant="muted">A soft action-tinted glow that fades to the page.</SpText>
+      <SpStack direction="horizontal" gap="sm">
+        <SpButton variant="cta" flat>Flat CTA</SpButton>
+        <SpButton variant="primary" flat>Flat primary</SpButton>
+      </SpStack>
+      <SpSurface gradient="wash" class={getSpacingClasses({ p: 24 })}>
+        <SpText>The same wash on a surface.</SpText>
+      </SpSurface>
     </SpSection>
 
     <SpSection spacing="sm" gap="sm" aria-label="Datepicker">

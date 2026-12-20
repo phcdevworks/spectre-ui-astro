@@ -20,6 +20,7 @@ const {
   gap,
   hero,
   attached,
+  background,
   as: Tag = "section",
   class: className,
   id,
@@ -28,7 +29,7 @@ const {
   ...rest
 } = Astro.props as SpSectionProps;
 
-const classes = getSectionClasses(omitUndefined({ spacing, gap, hero, attached }));
+const classes = getSectionClasses(omitUndefined({ spacing, gap, hero, attached, background }));
 const finalClass = [classes, className].filter(Boolean).join(" ");
 ---
 
